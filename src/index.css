@@ -1,0 +1,707 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   TECHNO CARS - CENTRALIZED COLOUR STYLES & TEXT STYLES
+   Change any colour or typography token here to update the entire page.
+   ========================================================================== */
+
+:root {
+  /* Brand Blacks & Dark Surfaces (#000000, #111111 to #1B1B1B) */
+  --color-black: #000000;
+  --color-carbon-dot-1: #141414;
+  --color-carbon-dot-2: #111111;
+  --color-dark-section-1: #111111;
+  --color-dark-section-2: #141414;
+  --color-dark-card: #171717;
+  --color-dark-elevated: #1b1b1b;
+
+  /* Primary Gold - Brandy Scale */
+  --color-gold-deep: #a1633c;
+  --color-gold-rich: #c78661;
+  --color-gold-mid: #d6a17a;
+  --color-gold-soft: #dcb189;
+  --color-gold-cream: #fce7cc;
+
+  /* Brand Neutrals */
+  --color-grey-dark: #474747;
+  --color-grey-mid: #6e6e6e;
+  --color-grey-light: #d9d9d9;
+  --color-white: #ffffff;
+
+  /* Gold Gradients (#A1633C to #FCE7CC) */
+  --gradient-gold: linear-gradient(90deg, #a1633c 0%, #c78661 32%, #dcb189 68%, #fce7cc 100%);
+  --gradient-gold-button: linear-gradient(
+    135deg,
+    #a1633c 0%,
+    #c78661 40%,
+    #dcb189 76%,
+    #fce7cc 100%
+  );
+  --gradient-gold-divider: linear-gradient(
+    90deg,
+    #a1633c 0%,
+    #d6a17a 28%,
+    #fce7cc 50%,
+    #d6a17a 72%,
+    #a1633c 100%
+  );
+
+  /* Brand Font Stacks */
+  --font-heading: 'Optima Roman', 'Optima', 'Marcellus', serif;
+  --font-body: 'HK Nova', 'Montserrat', sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   SURFACE & COLOUR STYLES
+   ========================================================================== */
+
+.surface-black-pure {
+  background-color: var(--color-black);
+}
+
+.surface-black-carbon {
+  background-color: var(--color-black);
+  background-image:
+    radial-gradient(circle, var(--color-carbon-dot-1) 1px, transparent 1px),
+    radial-gradient(circle, var(--color-carbon-dot-2) 1px, transparent 1px);
+  background-size: 8px 8px;
+  background-position:
+    0 0,
+    4px 4px;
+}
+
+.surface-dark-cars {
+  background-color: var(--color-dark-section-1);
+}
+
+.surface-dark-services {
+  background-color: var(--color-dark-section-2);
+}
+
+.surface-card {
+  background-color: var(--color-dark-card);
+  border: 1px solid var(--color-grey-dark);
+}
+
+.surface-tile {
+  background-color: var(--color-dark-elevated);
+  border: 1px solid var(--color-grey-dark);
+}
+
+.surface-strip {
+  background-color: var(--color-dark-section-1);
+  border: 1px solid var(--color-gold-deep);
+}
+
+.surface-chip {
+  background-color: var(--color-dark-elevated);
+  border: 1px solid var(--color-grey-dark);
+}
+
+.gold-rule {
+  background-image: var(--gradient-gold);
+}
+
+.gold-divider-thin {
+  background-image: var(--gradient-gold-divider);
+}
+
+.grey-divider-thin {
+  background-color: var(--color-grey-dark);
+}
+
+.btn-gold-filled {
+  background-image: var(--gradient-gold-button);
+  color: var(--color-black);
+  border-radius: 50px;
+}
+
+.btn-gold-outline {
+  background-color: transparent;
+  border: 1px solid var(--color-gold-rich);
+  color: var(--color-gold-cream);
+  border-radius: 50px;
+}
+
+.hero-stage-glow {
+  background: radial-gradient(
+    ellipse 60% 36% at 50% 74%,
+    rgba(199, 134, 97, 0.3) 0%,
+    rgba(161, 99, 60, 0.14) 45%,
+    rgba(0, 0, 0, 0) 78%
+  );
+}
+
+.hero-car-floor-shadow {
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(17, 17, 17, 0.72) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.card-bottom-fade {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.18) 38%,
+    rgba(17, 17, 17, 0.88) 64%,
+    #111111 100%
+  );
+}
+
+.bento-top-fade {
+  background: linear-gradient(
+    180deg,
+    #171717 0%,
+    #171717 30%,
+    rgba(23, 23, 23, 0.72) 52%,
+    rgba(23, 23, 23, 0.08) 100%
+  );
+}
+
+.bento-bottom-fade {
+  background: linear-gradient(
+    0deg,
+    #171717 0%,
+    #171717 30%,
+    rgba(23, 23, 23, 0.72) 52%,
+    rgba(23, 23, 23, 0.08) 100%
+  );
+}
+
+.cta-card-image-fade {
+  background: linear-gradient(
+    180deg,
+    #171717 0%,
+    rgba(23, 23, 23, 0.85) 18%,
+    rgba(23, 23, 23, 0) 48%
+  );
+}
+
+/* ==========================================================================
+   TEXT STYLES
+   ========================================================================== */
+
+.text-style-hero-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 7.2vw, 64px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--color-white);
+}
+
+.text-style-gold-accent {
+  color: var(--color-gold-cream);
+}
+
+.text-style-section-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 5.2vw, 48px);
+  line-height: 1.18;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+}
+
+.text-style-card-title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+}
+
+.text-style-price {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--color-gold-cream);
+}
+
+.text-style-stat-number {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 6vw, 60px);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-gold-cream);
+}
+
+.text-style-stat-label {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-grey-light);
+}
+
+.text-style-hero-subline {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 28px;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  color: var(--color-grey-light);
+}
+
+.text-style-card-specs {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--color-grey-light);
+}
+
+.text-style-card-note {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-gold-soft);
+}
+
+.text-style-chip {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-gold-cream);
+}
+
+.text-style-tile-label {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--color-white);
+}
+
+.text-style-strip-point {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-gold-cream);
+}
+
+.text-style-nav-link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-grey-light);
+}
+
+.text-style-button-filled {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.text-style-button-outline {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.text-style-footer-body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--color-grey-light);
+}
+
+.text-style-footer-gold {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-gold-soft);
+}
+
+.text-style-footer-muted {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-grey-mid);
+}
+
+.text-style-footer-watermark {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 9.5vw, 148px);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: #191919;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE / NEW COMPONENT STYLES
+   ========================================================================== */
+
+html {
+  scroll-padding-top: 96px;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.text-style-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 28px;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  color: var(--color-grey-light);
+}
+
+.text-style-subheading {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--color-gold-cream);
+}
+
+.text-style-eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-gold-mid);
+}
+
+.text-style-stat-caption {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-grey-light);
+}
+
+.text-style-faq-question {
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.4vw, 22px);
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--color-white);
+}
+
+.text-style-bullet {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--color-grey-light);
+}
+
+.text-style-brand-wordmark {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0.04em;
+  color: var(--color-gold-soft);
+  text-align: center;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.brand-logo-mark {
+  background-color: var(--color-gold-soft);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.btn-round-arrow {
+  background-color: var(--color-dark-elevated);
+  border: 1px solid var(--color-gold-deep);
+  color: var(--color-gold-cream);
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.2s ease;
+}
+.btn-round-arrow:hover {
+  border-color: var(--color-gold-soft);
+  background-color: #242424;
+  transform: scale(1.05);
+}
+
+.hero-visual-card {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 70%, rgba(161, 99, 60, 0.28) 0%, rgba(0, 0, 0, 0) 70%),
+    var(--color-dark-card);
+  border: 1px solid #262626;
+}
+
+/* ==========================================================================
+   HOVER EFFECTS & SUBTLE ANIMATIONS (no layout / colour / text changes)
+   ========================================================================== */
+
+/* Buttons: lift + brighten */
+.btn-gold-filled,
+.btn-gold-outline,
+.btn-lift {
+  transition:
+    transform 0.3s ease,
+    filter 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.btn-gold-filled:hover,
+.btn-gold-outline:hover,
+.btn-lift:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+  box-shadow: 0 8px 20px rgba(161, 99, 60, 0.35);
+}
+.btn-gold-outline:hover,
+.btn-lift:hover {
+  border-color: var(--color-gold-soft);
+}
+
+/* Nav links: thin gold underline slides in */
+.text-style-nav-link {
+  position: relative;
+  display: inline-block;
+}
+.text-style-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-image: var(--gradient-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
+}
+.text-style-nav-link:hover::after,
+.text-style-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Inventory cards: gold stroke + photo zoom + soft shadow */
+.inventory-card {
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.inventory-card img {
+  transition: transform 0.5s ease;
+}
+.inventory-card:hover {
+  border-color: var(--color-gold-rich);
+  box-shadow:
+    0 0 0 1px rgba(199, 134, 97, 0.35),
+    0 18px 40px rgba(0, 0, 0, 0.7),
+    0 6px 24px rgba(161, 99, 60, 0.22);
+}
+.inventory-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Brand tiles: logo / wordmark enlarges */
+.brand-tile > * {
+  transition: transform 0.3s ease;
+}
+.brand-tile:hover > * {
+  transform: scale(1.12);
+}
+
+/* Service cards + FAQ items: gentle lift */
+.hover-lift {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+/* Hero load-in: fade + rise, one after the other */
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-fade-rise {
+  animation: fade-rise 0.9s ease-out both;
+}
+.anim-fade-rise-delay {
+  animation: fade-rise 0.9s ease-out 0.45s both;
+}
+
+/* Sections fade in on scroll (opacity only, so fixed modals stay positioned) */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-rise,
+  .anim-fade-rise-delay {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transition: none;
+  }
+  .btn-gold-filled:hover,
+  .btn-gold-outline:hover,
+  .btn-lift:hover,
+  .hover-lift:hover,
+  .inventory-card:hover img,
+  .brand-tile:hover > * {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   HERO VISUAL INTERACTION, CARD GLOW HOVER
+   ========================================================================== */
+
+.hero-interactive {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.4s ease,
+    border-color 0.3s ease,
+    box-shadow 0.4s ease;
+}
+.hero-interactive:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-gold-rich);
+  box-shadow:
+    0 22px 50px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(199, 134, 97, 0.35),
+    0 0 36px rgba(161, 99, 60, 0.22);
+}
+/* Cursor-following gold light behind the car */
+.hero-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 60%),
+    rgba(214, 161, 122, 0.24),
+    rgba(0, 0, 0, 0) 62%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.hero-glow:hover::before {
+  opacity: 1;
+}
+.hero-car {
+  transition: transform 0.35s ease-out;
+  transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 8px), 0) scale(1);
+}
+.hero-glow:hover .hero-car {
+  transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 8px), 0) scale(1.05);
+}
+.hero-photo {
+  transition: transform 0.8s ease-out;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.hero-interactive:hover .hero-photo {
+  transform: translate3d(calc(var(--px, 0) * -10px), calc(var(--py, 0) * -6px), 0) scale(1.08);
+}
+
+/* Gold glow / stroke hover for Contact + Beyond cards */
+.hover-glow {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.hover-glow:hover {
+  border-color: var(--color-gold-rich);
+  box-shadow:
+    0 0 0 1px rgba(199, 134, 97, 0.35),
+    0 10px 30px rgba(161, 99, 60, 0.25);
+}
+
+/* Map blends with the dark theme */
+.map-dark {
+  filter: grayscale(1) invert(0.92) contrast(0.9) brightness(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-interactive:hover,
+  .hero-glow:hover .hero-car,
+  .hero-interactive:hover .hero-photo {
+    transform: none;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "description": "Explore premium pre-owned cars in Mumbai, compare vehicle details and prices, and connect with Techno Cars for buying, financing, insurance, and automotive services.",
+  "icons": {
+    "icon": "/assets/Techno%20Car%20fevicon.ico"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
