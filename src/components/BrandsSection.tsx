@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { BRANDS } from '../data';
+import { BrandLogo } from './BrandLogo';
 
 export function BrandsSection() {
   const [expanded, setExpanded] = useState(false);
@@ -23,28 +24,14 @@ export function BrandsSection() {
             <div
               key={b.slug}
               data-name={`Brands / ${b.name}`}
-              className={`brand-tile hover-glow surface-tile h-[104px] flex-col items-center justify-center gap-2 rounded-[20px] px-1 sm:h-[128px] ${
+              className={`brand-tile hover-glow surface-tile h-[104px] flex-col items-center justify-center gap-2 rounded-[20px] px-2 sm:h-[128px] ${
                 !expanded && i >= 6 ? 'hidden lg:flex' : 'flex'
               }`}
             >
-              {b.hasLogo ? (
-                <>
-                  <div
-                    role="img"
-                    aria-label={`${b.name} logo`}
-                    className="brand-logo-mark h-8 w-8 sm:h-10 sm:w-10"
-                    style={{
-                      WebkitMaskImage: `url(/brands/${b.slug}.svg)`,
-                      maskImage: `url(/brands/${b.slug}.svg)`,
-                    }}
-                  />
-                  <span className="text-style-footer-body text-center !text-[12px] !leading-[16px] sm:!text-[13px]">
-                    {b.name}
-                  </span>
-                </>
-              ) : (
-                <span className="text-style-brand-wordmark px-1">{b.name}</span>
-              )}
+              <BrandLogo slug={b.slug} name={b.name} />
+              <span className="text-style-footer-body text-center !text-[12px] !leading-[16px] !text-[#E5E5E5] sm:!text-[13px]">
+                {b.name}
+              </span>
             </div>
           ))}
         </div>
