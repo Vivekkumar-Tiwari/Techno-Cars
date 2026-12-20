@@ -302,7 +302,7 @@ export function BrandLogo({ slug, name }: BrandLogoProps) {
       <div
         role="img"
         aria-label={`${name} logo`}
-        className="h-8 w-8 bg-no-repeat sm:h-10 sm:w-10"
+        className="h-9 w-16 bg-no-repeat sm:h-11 sm:w-20"
         style={{
           backgroundColor: maskColor,
           WebkitMaskImage: `url(/brands/${slug}.svg)`,

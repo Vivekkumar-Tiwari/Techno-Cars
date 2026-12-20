@@ -1,56 +1,56 @@
-import { useState } from 'react';
-import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 import { BRANDS } from '../data';
 import { BrandLogo } from './BrandLogo';
 
+const HALF = Math.ceil(BRANDS.length / 2);
+const ROW_ONE = BRANDS.slice(0, HALF);
+const ROW_TWO = BRANDS.slice(HALF);
+
 export function BrandsSection() {
-  const [expanded, setExpanded] = useState(false);
-
-  const visibleBrands = expanded ? BRANDS : BRANDS.slice(0, 12);
-
   return (
     <section
       data-name="Brands"
-      className="surface-black-carbon border-t border-[#262626] py-16 lg:py-[112px]"
+      className="surface-black-carbon overflow-x-clip border-t border-[#262626] py-16 lg:py-[112px]"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[72px]">
         <h2 className="text-style-section-heading text-center">Brands</h2>
+      </div>
 
-        <div
-          data-name="Brands / Grid"
-          className="mt-10 grid grid-cols-3 gap-2 sm:gap-3 lg:mt-14 lg:grid-cols-6"
-        >
-          {visibleBrands.map((b, i) => (
-            <div
-              key={b.slug}
-              data-name={`Brands / ${b.name}`}
-              className={`brand-tile hover-glow surface-tile h-[104px] flex-col items-center justify-center gap-2 rounded-[20px] px-2 sm:h-[128px] ${
-                !expanded && i >= 6 ? 'hidden lg:flex' : 'flex'
-              }`}
-            >
-              <BrandLogo slug={b.slug} name={b.name} />
-              <span className="text-style-footer-body text-center !text-[12px] !leading-[16px] !text-[#E5E5E5] sm:!text-[13px]">
-                {b.name}
-              </span>
-            </div>
-          ))}
+      <div
+        data-name="Brands / Marquee"
+        className="brand-marquee-viewport mt-10 flex flex-col gap-3 sm:gap-4 lg:mt-14"
+      >
+        {/* Row 1 - scrolling left */}
+        <div className="brand-marquee-row flex overflow-hidden">
+          <div className="brand-marquee-track brand-marquee-left flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4">
+            {[...ROW_ONE, ...ROW_ONE].map((b, idx) => (
+              <div
+                key={`r1-${b.slug}-${idx}`}
+                title={b.name}
+                aria-hidden={idx >= ROW_ONE.length}
+                data-name={idx < ROW_ONE.length ? `Brands / ${b.name}` : undefined}
+                className="brand-tile hover-glow surface-tile flex h-[84px] w-[124px] shrink-0 items-center justify-center rounded-[10px] px-4 sm:h-[100px] sm:w-[160px] sm:rounded-[12px]"
+              >
+                <BrandLogo slug={b.slug} name={b.name} />
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-8 flex justify-center lg:mt-10">
-          <button
-            type="button"
-            aria-expanded={expanded}
-            onClick={() => setExpanded((prev) => !prev)}
-            data-name="Brands / Toggle"
-            className="btn-gold-outline text-style-button-outline inline-flex h-12 items-center justify-center gap-2 px-8"
-          >
-            <span>{expanded ? 'View Less Brands' : 'View More Brands'}</span>
-            {expanded ? (
-              <FiChevronUp className="h-4 w-4 text-[var(--color-gold-cream)]" />
-            ) : (
-              <FiChevronDown className="h-4 w-4 text-[var(--color-gold-cream)]" />
-            )}
-          </button>
+        {/* Row 2 - scrolling right */}
+        <div className="brand-marquee-row flex overflow-hidden">
+          <div className="brand-marquee-track brand-marquee-right flex shrink-0 items-center gap-3 pr-3 sm:gap-4 sm:pr-4">
+            {[...ROW_TWO, ...ROW_TWO].map((b, idx) => (
+              <div
+                key={`r2-${b.slug}-${idx}`}
+                title={b.name}
+                aria-hidden={idx >= ROW_TWO.length}
+                data-name={idx < ROW_TWO.length ? `Brands / ${b.name}` : undefined}
+                className="brand-tile hover-glow surface-tile flex h-[84px] w-[124px] shrink-0 items-center justify-center rounded-[10px] px-4 sm:h-[100px] sm:w-[160px] sm:rounded-[12px]"
+              >
+                <BrandLogo slug={b.slug} name={b.name} />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

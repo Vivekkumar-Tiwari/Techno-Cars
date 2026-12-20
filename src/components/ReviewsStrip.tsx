@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { FiExternalLink, FiStar } from 'react-icons/fi';
+import { FiExternalLink, FiStar, FiUser } from 'react-icons/fi';
 import { GOOGLE_PROFILE_URL, GOOGLE_REVIEWS } from '../data';
 import { UiIcon } from './UiIcons';
 
@@ -21,12 +21,7 @@ export function ReviewsStrip() {
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[72px]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <a
-              href={GOOGLE_PROFILE_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#383838] bg-[#171717] px-3.5 py-1.5 transition-colors hover:border-[var(--color-gold-rich)]"
-            >
+            <div className="inline-flex items-center gap-2 rounded-[4px] border border-[#383838] bg-[#171717] px-3.5 py-1.5">
               <span className="text-[12px] font-bold tracking-tight">
                 <span className="text-[#4285F4]">G</span>
                 <span className="text-[#EA4335]">o</span>
@@ -41,8 +36,7 @@ export function ReviewsStrip() {
                 ))}
               </span>
               <span className="text-[12px] font-medium text-[var(--color-gold-cream)]">5.0 Customer Rating</span>
-              <FiExternalLink className="h-3 w-3 text-[var(--color-gold-soft)]" />
-            </a>
+            </div>
             <h2 className="text-style-section-heading mt-3">What Our Customers Say</h2>
           </div>
 
@@ -51,7 +45,7 @@ export function ReviewsStrip() {
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noreferrer"
-              className="hidden items-center gap-1.5 rounded-full border border-[#2E2E2E] bg-[#171717] px-4 py-2 text-[12px] font-medium text-[var(--color-gold-cream)] transition-colors hover:border-[var(--color-gold-rich)] sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-[4px] border border-[#2E2E2E] bg-[#171717] px-4 py-2 text-[12px] font-medium text-[var(--color-gold-cream)] transition-colors hover:border-[var(--color-gold-rich)] sm:inline-flex"
             >
               <span>See All Google Reviews</span>
               <FiExternalLink className="h-3.5 w-3.5" />
@@ -106,17 +100,18 @@ export function ReviewsStrip() {
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#262626] pt-4">
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-gold-deep)] bg-[#1B1B1B] text-[12px] font-semibold text-[var(--color-gold-cream)]">
-                    {review.initials}
-                  </span>
-                  <div>
-                    <div className="text-[14px] font-medium text-white">{review.author}</div>
-                    <div className="text-[11px] text-[var(--color-grey-mid)]">
-                      {review.carBought ? `${review.carBought} · ` : ''}
-                      {review.date}
-                    </div>
+              <div className="mt-6 flex items-center gap-3 border-t border-[#262626] pt-4">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--color-gold-deep)] bg-[#1B1B1B] text-[var(--color-gold-soft)]"
+                >
+                  <FiUser className="h-4 w-4" />
+                </span>
+                <div className="min-w-0">
+                  <div className="truncate text-[14px] font-medium text-white">{review.author}</div>
+                  <div className="mt-0.5 truncate text-[11px] text-[var(--color-grey-mid)]">
+                    {review.carBought ? `${review.carBought} · ` : ''}
+                    {review.date}
                   </div>
                 </div>
               </div>

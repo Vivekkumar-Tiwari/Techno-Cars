@@ -443,10 +443,8 @@ export const BRANDS: Brand[] = BRAND_NAMES.map((name) => {
 });
 
 export const ABOUT_PARAGRAPHS = [
-  'At Techno Cars, our relationship with cars goes beyond the transaction.',
-  'For over 15 years, we have helped customers discover, purchase and own premium automobiles with greater confidence. We specialise in carefully selected pre-owned luxury cars, with an emphasis on vehicle quality, ownership history and a personalised buying experience.',
-  'Founded by Tilak Lakhani, Techno Cars is driven by a lifelong passion for automobiles and a belief that good business is built on lasting relationships.',
-  'Today, we bring together vehicle trading, financing, exchange, insurance and ownership support under one roof.',
+  'For over 15 years, Techno Cars has helped Mumbai drivers discover, buy, and own carefully selected pre-owned luxury automobiles with complete confidence — backed by verified ownership history and personalised guidance.',
+  'Founded by Tilak Lakhani, we bring vehicle trading, financing, exchange, insurance, and after-sales ownership support together under one roof.',
 ];
 export const ABOUT_CLOSING = 'Because finding the right car is only the beginning.';
 
@@ -459,12 +457,14 @@ export const SERVICES: {
   image: string;
   align: 'top' | 'bottom';
   points: string[];
+  ctaLabel: string;
+  ctaHref: string;
 }[] = [
   {
     title: 'BUY & SELL CARS',
     line: 'Find your next automobile or move on from your existing one.',
     icon: 'trading',
-    image: '/assets/service-studio-trading.jpg',
+    image: '/assets/service-buy-sell.jpg',
     align: 'top',
     points: [
       'Pre-owned luxury car trading',
@@ -472,12 +472,14 @@ export const SERVICES: {
       'Used car exchange',
       'Vehicle valuation and selling assistance',
     ],
+    ctaLabel: 'Browse Stock',
+    ctaHref: '#cars',
   },
   {
     title: 'FINANCING SOLUTIONS',
     line: 'Explore financing options that make your next purchase easier.',
     icon: 'car-loans',
-    image: '/assets/service-studio-wheel.jpg',
+    image: '/assets/service-financing.jpg',
     align: 'bottom',
     points: [
       'Used car loans',
@@ -485,30 +487,38 @@ export const SERVICES: {
       'Authorised Direct Selling Agent (DSA) for banking partners',
       'Loans against existing cars',
     ],
+    ctaLabel: 'Explore Financing',
+    ctaHref: '#financing',
   },
   {
     title: 'INSURANCE & WARRANTY',
     line: 'Solutions that help you plan for the responsibilities of vehicle ownership.',
     icon: 'insurance',
-    image: '/assets/service-ownership-studio.jpg',
+    image: '/assets/service-insurance.jpg',
     align: 'top',
     points: ['Car insurance assistance', 'Vehicle warranty options'],
+    ctaLabel: 'Get Assistance',
+    ctaHref: '#contact',
   },
   {
     title: 'PAINT PROTECTION',
     line: 'Preserve the finish of your automobile with dedicated protection solutions.',
     icon: 'ppf',
-    image: '/assets/service-ppf-studio.jpg',
+    image: '/assets/service-ppf.jpg',
     align: 'bottom',
     points: ['Paint Protection Film (PPF)'],
+    ctaLabel: 'Enquire About PPF',
+    ctaHref: '#contact',
   },
   {
     title: 'OWNERSHIP & SERVICE SUPPORT',
     line: 'Guidance that extends beyond the purchase.',
     icon: 'service-advice',
-    image: '/assets/service-studio-ppf.jpg',
+    image: '/assets/service-support.jpg',
     align: 'top',
     points: ['Vehicle service advice', 'Maintenance guidance'],
+    ctaLabel: 'Contact Us',
+    ctaHref: '#contact',
   },
 ];
 
@@ -520,10 +530,8 @@ export const BEYOND_ITEMS: { title: string; text: string; icon: 'insurance' | 'w
 ];
 
 export const FOUNDER_PARAGRAPHS = [
-  'For Tilak Lakhani, automobiles have always been more than machines. A lifelong interest in cars eventually became the foundation of Techno Cars.',
-  'As founder, Tilak brings a personal approach to the business, placing customer requirements, product knowledge and lasting relationships at the centre of every interaction.',
-  'His philosophy is simple: a dealership should do more than facilitate a transaction. It should offer an experience that customers feel confident returning to.',
-  'Today, that philosophy continues to shape how Techno Cars operates.',
+  'For Tilak Lakhani, automobiles have always been more than machines. A lifelong passion for cars became the foundation of Techno Cars — built on personal attention, honest product knowledge, and lasting customer relationships.',
+  'His philosophy remains simple: a dealership should do more than close a deal. It should deliver an experience customers feel confident returning to.',
 ];
 
 export const FAQS: { q: string; a: string }[] = [
@@ -557,17 +565,17 @@ export const FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Where is Techno Cars located and what are your hours?',
-    a: 'We are located at A311, Royal Sands, Shastri Nagar, Andheri West, Mumbai - 400053, open Monday to Sunday from 10:30 AM to 8:00 PM.',
+    a: 'We are located at Shop No. 5, Skydeck, Oberoi Complex, Shastri Nagar, Andheri West, Mumbai - 400053, open Monday to Sunday from 10:30 AM to 8:00 PM.',
   },
 ];
 
-export const ADDRESS = 'A311, Royal Sands, Shastri Nagar, Andheri West, Mumbai - 400053';
+export const ADDRESS = 'Shop No. 5, Skydeck, Oberoi Complex, Shastri Nagar, Andheri West, Mumbai - 400053';
 export const OPENING_HOURS = 'Mon – Sun: 10:30 AM – 8:00 PM';
 export const PHONE_PRIMARY = '+91 98190 00275';
 export const PHONE_SECONDARY = '+91 95940 00275';
 export const CARWALE_URL = 'https://www.carwale.com/used/mumbai/dealers/techno-cars/';
 export const GOOGLE_PROFILE_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  'Techno Cars, A311, Royal Sands, Shastri Nagar, Andheri West, Mumbai - 400053',
+  'Techno Cars, Shop No. 5, Skydeck, Oberoi Complex, Shastri Nagar, Andheri West, Mumbai - 400053',
 )}`;
 
 export interface GoogleReview {
@@ -615,7 +623,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     date: '3 months ago',
     carBought: 'Mercedes-Benz C-Class',
-    text: 'Five-star hospitality from the first call to picking up the keys. Every vehicle in their collection is genuinely clean and single-owner. Highly recommend visiting Royal Sands showroom.',
+    text: 'Five-star hospitality from the first call to picking up the keys. Every vehicle in their collection is genuinely clean and single-owner. Highly recommend visiting the Andheri West showroom.',
   },
   {
     id: 'rev-5',
@@ -676,7 +684,7 @@ export const FINANCING_PARTNERS: FinancingPartner[] = [
   },
 ];
 
-export type UpdateTab = 'news' | 'reviews' | 'videos';
+export type UpdateTab = 'news' | 'videos';
 
 export type PublisherKey =
   | 'indian-express'
@@ -697,12 +705,10 @@ export interface CarUpdate {
   publisherKey?: PublisherKey;
   publisherTag?: string;
   videoUrl?: string;
-  fullReview?: string[];
 }
 
 export const UPDATE_TABS: { key: UpdateTab; label: string }[] = [
   { key: 'news', label: 'Car News' },
-  { key: 'reviews', label: 'Expert Reviews' },
   { key: 'videos', label: 'Videos' },
 ];
 
@@ -771,60 +777,6 @@ export const CAR_UPDATES: CarUpdate[] = [
     url: 'https://www.autocarindia.com/car-news/upcoming-tata-launches-and-debuts-in-2027-441595',
     publisherKey: 'autocar-india',
     publisherTag: '2027 Debuts',
-  },
-  {
-    id: 'reviews-1',
-    tab: 'reviews',
-    title: 'Mercedes-Benz C-Class (2019): What Makes It a Smart Luxury Buy',
-    author: 'Tilak Lakhani',
-    date: 'Showroom Review',
-    summary: 'Balanced proportions, 9G-TRONIC refinement, and timeless Cavansite Blue styling keep the W205 in high demand.',
-    image: '/assets/cars/mercedes-c-class-blue.jpg',
-    fullReview: [
-      'The W205 facelift Mercedes-Benz C-Class strikes a sweet spot for Mumbai buyers stepping into German luxury: compact enough for city parking yet unmistakably refined inside.',
-      'In Cavansite Blue with full franchise service history, we look closely at 9G-TRONIC shift calibration, suspension bush wear, and LED headlamp alignment during our 218-point check.',
-      'Combined with Saraswat Bank pre-owned auto financing, a single-owner 2019 C-Class delivers flagship badge prestige at compelling pre-owned value.',
-    ],
-  },
-  {
-    id: 'reviews-2',
-    tab: 'reviews',
-    title: 'Toyota Land Cruiser Ownership Guide: Inspecting 4WD & Service History',
-    author: 'Techno Experts',
-    date: 'Buyer Guide',
-    summary: 'Key mechanical checkpoints and underbody checks every full-size luxury SUV buyer should verify.',
-    image: '/assets/cars/land-cruiser.jpg',
-    fullReview: [
-      'Few SUVs command road presence and long-term durability quite like the Toyota Land Cruiser LC 200 V8.',
-      'At Techno Cars, our inspection focuses on the 4.5L twin-turbo diesel injectors, Kinetic Dynamic Suspension System (KDSS) hydraulics, and genuine odometer provenance.',
-      'Clean, single-owner Pearl White examples remain collector-grade assets that hold resale strength across India.',
-    ],
-  },
-  {
-    id: 'reviews-3',
-    tab: 'reviews',
-    title: 'E200 vs E350: Choosing the Right Pre-Owned E-Class for Mumbai',
-    author: 'Techno Experts',
-    date: 'Comparison',
-    summary: 'Comparing city petrol refinement against six-cylinder highway torque for chauffeur and self-driven owners.',
-    image: '/assets/cars/mercedes-e200.jpg',
-    fullReview: [
-      'Both the Mercedes-Benz E200 and E350 Long Wheelbase deliver class-leading rear legroom and serene executive ride comfort.',
-      'If your daily commute is chauffeur-driven around Mumbai, the smooth E200 petrol is effortless and economical. For weekend expressway drives, the six-cylinder E350 adds exhilarating torque and air suspension.',
-    ],
-  },
-  {
-    id: 'reviews-4',
-    tab: 'reviews',
-    title: 'Flagship Experience: Inside the Mercedes-Benz S350 Cabin',
-    author: 'Techno Experts',
-    date: 'Flagship Review',
-    summary: 'Rear-seat ride comfort, cabin quietness, and why verified single-owner S-Class examples are rare.',
-    image: '/assets/cars/mercedes-s350.jpg',
-    fullReview: [
-      'The Mercedes-Benz S-Class S350 sets the benchmark for rear executive comfort with AIRMATIC air suspension, soft-close doors, and Nappa leather lounge seating.',
-      'Every S-Class entering Techno Cars undergoes a thorough diagnostic scan and full franchise service verification for complete peace of mind.',
-    ],
   },
   {
     id: 'videos-1',

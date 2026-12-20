@@ -1,32 +1,48 @@
-import { FiExternalLink, FiStar } from 'react-icons/fi';
+import { useState } from 'react';
+import { FiArrowRight, FiExternalLink, FiStar } from 'react-icons/fi';
 import { CARWALE_URL, GOOGLE_PROFILE_URL } from '../data';
 
+const GOOGLE_LOGO_CDN = 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg';
+const CARWALE_LOGO_CDN = 'https://imgd.aeplcdn.com/0x0/cw/static/logo.svg';
+
 export function TrustShowcase() {
+  const [googleImgFailed, setGoogleImgFailed] = useState(false);
+  const [carwaleImgFailed, setCarwaleImgFailed] = useState(false);
+
   return (
     <section
       data-name="Trust Highlights"
-      className="surface-dark-cars border-t border-[#262626] py-16 lg:py-[96px]"
+      className="surface-dark-cars border-t border-[#262626] py-10 sm:py-14 lg:py-[96px]"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[72px]">
-        <div className="grid gap-5 md:grid-cols-3 lg:gap-6">
+        <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
           {/* Card 1: Google Reviews (5 Stars) */}
-          <article className="hover-glow surface-card flex flex-col items-center justify-between rounded-[24px] p-7 text-center">
+          <article className="hover-glow surface-card flex flex-col items-center justify-between rounded-[12px] p-5 text-center sm:p-7">
             <div className="flex flex-col items-center">
               <a
                 href={GOOGLE_PROFILE_URL}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Open Techno Cars on Google Reviews"
-                className="inline-flex flex-col items-center gap-2 rounded-[16px] border border-[#2E2E2E] bg-[#111111] px-6 py-4 transition-colors hover:border-[var(--color-gold-rich)]"
+                className="inline-flex flex-col items-center gap-2.5 transition-opacity hover:opacity-85"
               >
-                <div className="flex items-center gap-1.5 text-[22px] font-bold tracking-tight">
-                  <span className="text-[#4285F4]">G</span>
-                  <span className="text-[#EA4335]">o</span>
-                  <span className="text-[#FBBC05]">o</span>
-                  <span className="text-[#4285F4]">g</span>
-                  <span className="text-[#34A853]">l</span>
-                  <span className="text-[#EA4335]">e</span>
-                </div>
+                {googleImgFailed ? (
+                  <div className="flex items-center text-[28px] font-bold tracking-tight">
+                    <span className="text-[#4285F4]">G</span>
+                    <span className="text-[#EA4335]">o</span>
+                    <span className="text-[#FBBC05]">o</span>
+                    <span className="text-[#4285F4]">g</span>
+                    <span className="text-[#34A853]">l</span>
+                    <span className="text-[#EA4335]">e</span>
+                  </div>
+                ) : (
+                  <img
+                    src={GOOGLE_LOGO_CDN}
+                    alt="Google"
+                    onError={() => setGoogleImgFailed(true)}
+                    className="h-9 w-auto object-contain"
+                  />
+                )}
                 <div className="flex items-center gap-1 text-[#FBBC05]" aria-label="5 out of 5 stars">
                   {Array.from({ length: 5 }).map((_, idx) => (
                     <FiStar key={idx} className="h-4 w-4 fill-[#FBBC05]" />
@@ -52,16 +68,20 @@ export function TrustShowcase() {
           </article>
 
           {/* Card 2: Saraswat Bank Partnership */}
-          <article className="hover-glow surface-card flex flex-col items-center justify-between rounded-[24px] p-7 text-center">
+          <article className="hover-glow surface-card flex flex-col items-center justify-between rounded-[12px] p-5 text-center sm:p-7">
             <div className="flex flex-col items-center">
-              <div className="inline-flex flex-col items-center gap-1.5 rounded-[16px] border border-[#2E2E2E] bg-[#111111] px-6 py-4">
+              <div className="inline-flex flex-col items-center gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1D4ED8] text-[13px] font-bold text-white">
-                    SB
+                  <svg viewBox="0 0 36 36" className="h-8 w-8 shrink-0" aria-hidden="true">
+                    <path d="M18 3 L32 15 L18 33 L4 15 Z" fill="#C8272C" />
+                    <path d="M18 8 L27 15.5 L18 27 L9 15.5 Z" fill="#008BCE" />
+                    <circle cx="18" cy="15.5" r="3.4" fill="#FFFFFF" />
+                  </svg>
+                  <span className="text-[19px] font-bold tracking-[0.02em] text-white">
+                    Saraswat <span className="font-medium text-[#ABDAF4]">Bank</span>
                   </span>
-                  <span className="text-[16px] font-bold tracking-wide text-white">SARASWAT BANK</span>
                 </div>
-                <span className="text-[11px] font-medium tracking-[0.08em] text-[var(--color-gold-soft)] uppercase">
+                <span className="text-[11px] font-medium tracking-[0.12em] text-[var(--color-gold-soft)] uppercase">
                   Authorised DSA Partner
                 </span>
               </div>
@@ -73,27 +93,31 @@ export function TrustShowcase() {
               </p>
             </div>
             <a
-              href="#financing"
+              href="#contact"
               className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--color-gold-soft)] hover:text-[var(--color-gold-cream)]"
             >
-              <span>Explore Financing</span>
-              <span>→</span>
+              <span>Contact Us</span>
+              <FiArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
             </a>
           </article>
 
           {/* Card 3: CarWale Verified Dealer Profile */}
-          <article className="hover-glow surface-card flex flex-col items-center justify-between rounded-[24px] p-7 text-center">
+          <article className="hover-glow surface-card flex flex-col items-center justify-between rounded-[12px] p-5 text-center sm:p-7">
             <div className="flex flex-col items-center">
-              <div className="inline-flex flex-col items-center gap-1.5 rounded-[16px] border border-[#2E2E2E] bg-[#111111] px-6 py-4">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#D9232E] text-[13px] font-bold text-white">
-                    CW
+              <div className="inline-flex flex-col items-center gap-2">
+                {carwaleImgFailed ? (
+                  <span className="text-[26px] font-extrabold tracking-tight text-white">
+                    car<span className="text-[#E63312]">wale</span>
                   </span>
-                  <span className="text-[17px] font-bold tracking-wide text-white">
-                    car<span className="text-[#D9232E]">wale</span>
-                  </span>
-                </div>
-                <span className="text-[11px] font-medium tracking-[0.08em] text-[var(--color-gold-soft)] uppercase">
+                ) : (
+                  <img
+                    src={CARWALE_LOGO_CDN}
+                    alt="CarWale"
+                    onError={() => setCarwaleImgFailed(true)}
+                    className="h-9 w-auto brightness-110 object-contain"
+                  />
+                )}
+                <span className="text-[11px] font-medium tracking-[0.12em] text-[var(--color-gold-soft)] uppercase">
                   Verified Mumbai Dealer
                 </span>
               </div>
