@@ -134,14 +134,36 @@
 .btn-gold-filled {
   background-image: var(--gradient-gold-button);
   color: var(--color-black);
-  border-radius: 50px;
+  border-radius: 4px;
 }
 
 .btn-gold-outline {
   background-color: transparent;
   border: 1px solid var(--color-gold-rich);
   color: var(--color-gold-cream);
-  border-radius: 50px;
+  border-radius: 4px;
+}
+
+.btn-hero-view-cars {
+  background-color: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(252, 231, 204, 0.85);
+  color: var(--color-white);
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-hero-view-cars:hover {
+  background-image: var(--gradient-gold-button);
+  border-color: var(--color-gold-cream);
+  color: var(--color-black);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(199, 134, 97, 0.38);
 }
 
 .hero-stage-glow {
@@ -569,6 +591,72 @@ body {
 }
 .brand-tile:hover > * {
   transform: scale(1.12);
+}
+
+/* 2-line rotating brand strip */
+.brand-marquee-viewport {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+@keyframes brand-scroll-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes brand-scroll-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.brand-marquee-track {
+  will-change: transform;
+}
+
+.brand-marquee-left {
+  animation: brand-scroll-left 42s linear infinite;
+}
+
+.brand-marquee-right {
+  animation: brand-scroll-right 46s linear infinite;
+}
+
+.brand-marquee-row:hover .brand-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee-left,
+  .brand-marquee-right {
+    animation: none;
+  }
+  .brand-marquee-row {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .brand-marquee-row::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Service cards + FAQ items: gentle lift */

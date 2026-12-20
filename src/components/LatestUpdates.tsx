@@ -14,25 +14,25 @@ function PublisherLogoBadge({ publisher }: { publisher: PublisherKey }) {
     case 'indian-express':
       return (
         <div className="flex flex-col items-center text-center">
-          <span className="font-serif text-[20px] font-bold tracking-tight text-white sm:text-[22px]">
+          <span className="font-serif text-[25px] font-bold tracking-tight text-white sm:text-[28px]">
             The Indian <span className="text-[#E11D48]">EXPRESS</span>
           </span>
-          <span className="mt-1 text-[10px] tracking-[0.2em] text-[#9CA3AF] uppercase">
+          <span className="mt-1.5 text-[11px] tracking-[0.22em] text-[#9CA3AF] uppercase">
             Journalism of Courage
           </span>
         </div>
       );
     case 'zee-biz':
       return (
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1D4ED8] text-[15px] font-black text-white shadow">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1D4ED8] text-[17px] font-black text-white shadow">
             ZEE
           </span>
           <div className="text-left">
-            <span className="block text-[18px] font-extrabold tracking-tight text-white">
+            <span className="block text-[22px] font-extrabold tracking-tight text-white sm:text-[24px]">
               ZEE <span className="text-[#38BDF8]">BUSINESS</span>
             </span>
-            <span className="block text-[10px] tracking-[0.14em] text-[#9CA3AF] uppercase">
+            <span className="block text-[11px] tracking-[0.16em] text-[#9CA3AF] uppercase">
               Policy &amp; Auto
             </span>
           </div>
@@ -40,25 +40,25 @@ function PublisherLogoBadge({ publisher }: { publisher: PublisherKey }) {
       );
     case 'ndtv-auto':
       return (
-        <div className="flex items-center gap-2">
-          <span className="rounded-[6px] bg-[#DC2626] px-2.5 py-1 text-[16px] font-black tracking-wider text-white">
+        <div className="flex items-center gap-2.5">
+          <span className="rounded-[6px] bg-[#DC2626] px-3 py-1.5 text-[20px] font-black tracking-wider text-white sm:text-[22px]">
             NDTV
           </span>
-          <span className="text-[19px] font-bold tracking-wide text-white">AUTO</span>
+          <span className="text-[24px] font-bold tracking-wide text-white sm:text-[26px]">AUTO</span>
         </div>
       );
     case 'hindustan-times':
       return (
         <div className="flex flex-col items-center text-center">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#0EA5E9] font-serif text-[14px] font-black text-white">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#0EA5E9] font-serif text-[17px] font-black text-white">
               ht
             </span>
-            <span className="font-serif text-[19px] font-bold tracking-tight text-white">
+            <span className="font-serif text-[23px] font-bold tracking-tight text-white sm:text-[26px]">
               Hindustan Times
             </span>
           </div>
-          <span className="mt-1 text-[10px] tracking-[0.16em] text-[#9CA3AF] uppercase">
+          <span className="mt-1.5 text-[11px] tracking-[0.18em] text-[#9CA3AF] uppercase">
             Business &amp; Auto
           </span>
         </div>
@@ -66,10 +66,10 @@ function PublisherLogoBadge({ publisher }: { publisher: PublisherKey }) {
     case 'autocar-india':
       return (
         <div className="flex flex-col items-center text-center">
-          <span className="text-[20px] font-black tracking-[0.06em] text-white uppercase sm:text-[22px]">
+          <span className="text-[26px] font-black tracking-[0.06em] text-white uppercase sm:text-[30px]">
             AUTO<span className="text-[#EF4444]">CAR</span>
           </span>
-          <span className="mt-0.5 text-[11px] font-semibold tracking-[0.26em] text-[#D1D5DB] uppercase">
+          <span className="mt-0.5 text-[12px] font-semibold tracking-[0.28em] text-[#D1D5DB] uppercase">
             INDIA
           </span>
         </div>
@@ -205,7 +205,6 @@ export function LatestUpdates() {
                         <span>{item.author}</span>
                         <span>{item.date}</span>
                       </div>
-                      <p className="text-style-bullet mt-3 line-clamp-2">{item.summary}</p>
                     </div>
 
                     <div className="mt-4 flex items-center justify-between border-t border-[#262626] pt-3 text-[12px] font-medium text-[var(--color-gold-cream)]">
@@ -217,140 +216,78 @@ export function LatestUpdates() {
               );
             }
 
-            // VIDEO REEL CARD (Hardcoded /assets/reel/reel-*.mp4)
+            // VIDEO REEL CARD (Pure 9:16 reel format, no description or tags)
             if (item.tab === 'videos' && item.videoUrl) {
               return (
                 <button
                   key={item.id}
                   type="button"
+                  aria-label="Play showroom reel"
                   onClick={() => setActiveModalItem(item)}
-                  className="inventory-card surface-card group flex w-[290px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] text-left sm:w-[360px] lg:w-[390px]"
+                  className="inventory-card surface-card group relative aspect-[9/16] w-[220px] shrink-0 snap-start overflow-hidden rounded-[20px] bg-black sm:w-[250px] lg:w-[280px]"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
-                    <video
-                      src={item.videoUrl}
-                      muted
-                      playsInline
-                      preload="metadata"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute top-3 left-3 rounded-full border border-[var(--color-gold-deep)] bg-black/75 px-3 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-[var(--color-gold-cream)] uppercase">
-                      Showroom Reel
+                  <video
+                    src={item.videoUrl}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    onLoadedMetadata={(e) => {
+                      if (e.currentTarget.currentTime === 0) {
+                        e.currentTarget.currentTime = 0.01;
+                      }
+                    }}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/15 opacity-0 transition-opacity group-hover:opacity-100"
+                  >
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-gold-soft)] bg-black/75 text-[var(--color-gold-cream)] shadow-lg">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M4.5 2.75L13 8l-8.5 5.25V2.75z" />
+                      </svg>
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/15"
-                    >
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-gold-soft)] bg-black/80 text-[var(--color-gold-cream)] shadow-lg transition-transform group-hover:scale-110">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
-                          <path d="M4.5 2.75L13 8l-8.5 5.25V2.75z" />
-                        </svg>
-                      </span>
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3 className="text-style-card-title line-clamp-2 min-h-[52px] !text-[18px] !leading-[26px]">
-                      {item.title}
-                    </h3>
-                    <div className="mt-3 flex items-center justify-between gap-2 text-[12px] tracking-[0.02em] text-[var(--color-gold-soft)]">
-                      <span>By {item.author}</span>
-                      <span>{item.date}</span>
-                    </div>
-                    <p className="text-style-bullet mt-3 line-clamp-2">{item.summary}</p>
-                  </div>
+                  </span>
                 </button>
               );
             }
 
-            // EXPERT REVIEWS CARD
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveModalItem(item)}
-                className="inventory-card surface-card group flex w-[290px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] text-left sm:w-[360px] lg:w-[390px]"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <img src={item.image} alt={item.title} className="h-full w-full object-cover" />
-                </div>
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h3 className="text-style-card-title line-clamp-2 min-h-[52px] !text-[18px] !leading-[26px]">
-                    {item.title}
-                  </h3>
-                  <div className="mt-3 flex items-center justify-between gap-2 text-[12px] tracking-[0.02em] text-[var(--color-gold-soft)]">
-                    <span>By {item.author}</span>
-                    <span>{item.date}</span>
-                  </div>
-                  <p className="text-style-bullet mt-3 line-clamp-2">{item.summary}</p>
-                </div>
-              </button>
-            );
+            return null;
           })}
         </div>
       </div>
 
-      {/* Modal for Reel Playback or Full Expert Review */}
-      {activeModalItem && (
+      {/* Modal for Fullscreen 9:16 Reel Playback */}
+      {activeModalItem?.videoUrl && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm"
           onClick={() => setActiveModalItem(null)}
         >
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={activeModalItem.title}
+            aria-label="Showroom reel player"
             onClick={(e) => e.stopPropagation()}
-            className={`surface-card relative max-h-[calc(100dvh-28px)] overflow-y-auto rounded-[24px] p-5 sm:p-6 ${
-              activeModalItem.videoUrl ? 'w-full max-w-[420px]' : 'w-full max-w-[680px]'
-            }`}
+            className="relative w-full max-w-[380px] overflow-hidden rounded-[24px] border border-[#2E2E2E] bg-black shadow-2xl"
           >
             <button
               type="button"
               aria-label="Close"
               onClick={() => setActiveModalItem(null)}
-              className="btn-round-arrow absolute top-4 right-4 z-10 inline-flex h-9 w-9 items-center justify-center"
+              className="btn-round-arrow absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center bg-black/75"
             >
               <FiX className="h-4 w-4" />
             </button>
-
-            {activeModalItem.videoUrl ? (
-              <div>
-                <span className="text-style-eyebrow block uppercase">{activeModalItem.date}</span>
-                <h3 className="text-style-card-title mt-1 pr-10 !text-[20px]">{activeModalItem.title}</h3>
-                <div className="mt-4 overflow-hidden rounded-[18px] border border-[#2E2E2E] bg-black">
-                  <video
-                    src={activeModalItem.videoUrl}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="aspect-[9/16] max-h-[68dvh] w-full bg-black object-contain"
-                  />
-                </div>
-                <p className="mt-3 text-[13px] leading-[20px] text-[var(--color-grey-light)]">
-                  {activeModalItem.summary}
-                </p>
-              </div>
-            ) : (
-              <div>
-                <img
-                  src={activeModalItem.image}
-                  alt={activeModalItem.title}
-                  className="aspect-[16/9] w-full rounded-[16px] object-cover"
-                />
-                <div className="mt-4 flex items-center justify-between text-[12px] text-[var(--color-gold-soft)]">
-                  <span>By {activeModalItem.author}</span>
-                  <span>{activeModalItem.date}</span>
-                </div>
-                <h3 className="text-style-card-title mt-2 !text-[22px]">{activeModalItem.title}</h3>
-                <div className="mt-4 space-y-3">
-                  {(activeModalItem.fullReview ?? [activeModalItem.summary]).map((para) => (
-                    <p key={para} className="text-style-body !text-[15px] !leading-[25px]">
-                      {para}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            )}
+            <video
+              src={activeModalItem.videoUrl}
+              controls
+              autoPlay
+              playsInline
+              preload="auto"
+              className="aspect-[9/16] max-h-[82dvh] w-full bg-black object-cover"
+            />
           </div>
         </div>
       )}

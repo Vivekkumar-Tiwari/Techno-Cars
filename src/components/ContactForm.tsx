@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FiCheckCircle, FiClock, FiExternalLink, FiMail, FiMapPin, FiPhoneCall, FiSend, FiStar } from 'react-icons/fi';
+import { FiCheckCircle, FiClock, FiExternalLink, FiMail, FiMapPin, FiPhoneCall, FiStar } from 'react-icons/fi';
 import { ADDRESS, GOOGLE_PROFILE_URL, OPENING_HOURS, PHONE_PRIMARY } from '../data';
 
 const INQUIRY_TOPICS = [
@@ -58,11 +58,11 @@ export function ContactForm() {
   return (
     <div
       data-name="Contact / Form Card"
-      className="hover-glow surface-card relative overflow-hidden rounded-[28px] sm:col-span-2 lg:col-span-4"
+      className="hover-glow surface-card relative overflow-hidden rounded-[14px] sm:col-span-3"
     >
       <div className="gold-divider-thin h-[2px] w-full opacity-80" />
 
-      <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10">
+      <div className="grid gap-6 p-4 sm:gap-8 sm:p-7 lg:grid-cols-12 lg:gap-12 lg:p-10">
         {/* Left Showroom & Google Review Panel */}
         <div className="flex flex-col justify-between gap-7 lg:col-span-5">
           <div>
@@ -75,27 +75,27 @@ export function ContactForm() {
               directly to Tilak Sir for personalised showroom assistance.
             </p>
 
-            {/* Clean Google Review Button with official Google G icon */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            {/* Clean Google Review Button with official Google G icon — stays single line on mobile */}
+            <div className="mt-5 flex items-center sm:mt-6">
               <a
                 href={GOOGLE_PROFILE_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-lift inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 rounded-full border border-[var(--color-gold-deep)] bg-[#111111] px-4 py-2 text-[12px] font-medium text-white sm:gap-3 sm:px-5 sm:py-2.5 sm:text-[13px]"
+                className="btn-lift inline-flex items-center gap-2 whitespace-nowrap !rounded-[4px] border border-[var(--color-gold-deep)] bg-[#111111] px-3.5 py-2 text-[11.5px] font-medium text-white sm:gap-2.5 sm:px-5 sm:py-2.5 sm:text-[13px]"
               >
                 <GoogleGIcon />
-                <span className="flex items-center gap-1 text-[#FBBC05]">
+                <span className="flex items-center gap-0.5 text-[#FBBC05]">
                   {Array.from({ length: 5 }).map((_, idx) => (
-                    <FiStar key={idx} className="h-3.5 w-3.5 fill-[#FBBC05]" />
+                    <FiStar key={idx} className="h-3 w-3 fill-[#FBBC05] sm:h-3.5 sm:w-3.5" />
                   ))}
                 </span>
                 <span className="text-[var(--color-gold-cream)]">5.0 Google Reviews</span>
-                <FiExternalLink className="h-3.5 w-3.5 text-[var(--color-gold-soft)]" />
+                <FiExternalLink className="h-3 w-3 shrink-0 text-[var(--color-gold-soft)] sm:h-3.5 sm:w-3.5" />
               </a>
             </div>
           </div>
 
-          <div className="surface-tile space-y-3.5 rounded-[20px] p-5 text-[13.5px] text-[var(--color-grey-light)]">
+          <div className="surface-tile space-y-3 rounded-[10px] p-4 text-[13px] text-[var(--color-grey-light)] sm:space-y-3.5 sm:p-5 sm:text-[13.5px]">
             <a
               href={GOOGLE_PROFILE_URL}
               target="_blank"
@@ -127,7 +127,7 @@ export function ContactForm() {
         </div>
 
         {/* Right Luxury Inquiry Form */}
-        <div className="rounded-[22px] border border-[#2A2A2A] bg-[#111111]/85 p-5 sm:p-7 lg:col-span-7">
+        <div className="rounded-[12px] border border-[#2A2A2A] bg-[#111111]/85 p-4 sm:p-6 lg:col-span-7">
           {submitted ? (
             <div className="flex h-full min-h-[340px] flex-col items-center justify-center p-4 text-center">
               <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
@@ -145,16 +145,15 @@ export function ContactForm() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="btn-gold-outline text-style-button-outline inline-flex h-11 items-center justify-center px-6"
+                  className="btn-gold-outline text-style-button-outline inline-flex h-11 items-center justify-center !rounded-[4px] px-6"
                 >
                   Send Another Inquiry
                 </button>
                 <a
                   href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                  className="btn-gold-filled text-style-button-filled inline-flex h-11 items-center justify-center gap-2 px-6"
+                  className="btn-gold-filled text-style-button-filled inline-flex h-11 items-center justify-center !rounded-[4px] px-6 uppercase tracking-[0.08em]"
                 >
-                  <FiPhoneCall className="h-4 w-4" />
-                  <span>Call Now</span>
+                  Call Directly
                 </a>
               </div>
             </div>
@@ -173,7 +172,7 @@ export function ContactForm() {
                         key={item}
                         type="button"
                         onClick={() => setTopic(item)}
-                        className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-all ${
+                        className={`!rounded-[4px] px-3.5 py-1.5 text-[12px] font-medium transition-all ${
                           active
                             ? 'btn-gold-filled text-black shadow-sm'
                             : 'border border-[#2E2E2E] bg-[#181818] text-[var(--color-grey-light)] hover:border-[var(--color-gold-deep)] hover:text-white'
@@ -262,17 +261,15 @@ export function ContactForm() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <button
                   type="submit"
-                  className="btn-gold-filled text-style-button-filled inline-flex h-12 items-center justify-center gap-2 px-8"
+                  className="btn-gold-filled text-style-button-filled inline-flex h-12 items-center justify-center !rounded-[4px] px-8 uppercase tracking-[0.08em]"
                 >
-                  <FiSend className="h-4 w-4" />
-                  <span>Send Message</span>
+                  Send Message
                 </button>
                 <a
                   href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                  className="btn-gold-outline text-style-button-outline inline-flex h-12 items-center justify-center gap-2 px-6"
+                  className="btn-gold-outline text-style-button-outline inline-flex h-12 items-center justify-center !rounded-[4px] px-6 uppercase tracking-[0.08em]"
                 >
-                  <FiPhoneCall className="h-4 w-4" />
-                  <span>Call Directly</span>
+                  Call Directly
                 </a>
               </div>
             </form>

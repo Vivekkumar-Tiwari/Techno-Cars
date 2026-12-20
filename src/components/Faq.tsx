@@ -15,22 +15,32 @@ export function Faq() {
       <div
         key={item.q}
         data-name={`FAQ / Item ${idx + 1}`}
-        className={`surface-tile hover-glow rounded-[20px] transition-colors ${
+        className={`surface-tile hover-glow relative overflow-hidden rounded-[8px] transition-colors ${
           isOpen ? 'border-[var(--color-gold-deep)]' : ''
         }`}
       >
+        {isOpen && (
+          <div aria-hidden="true" className="gold-rule absolute top-0 left-0 h-full w-[2px]" />
+        )}
         <button
           type="button"
           aria-expanded={isOpen}
           aria-controls={`faq-panel-${idx}`}
           onClick={() => setOpen(isOpen ? null : idx)}
-          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5"
+          className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left sm:gap-4 sm:px-5 sm:py-4"
         >
-          <span className="text-style-faq-question !text-[17px] sm:!text-[19px]">{item.q}</span>
-          <UiIcon name={isOpen ? 'minus' : 'plus'} />
+          <span className="text-style-faq-question !text-[15px] !leading-[22px] sm:!text-[17px] sm:!leading-[24px]">
+            {item.q}
+          </span>
+          <span className="shrink-0">
+            <UiIcon name={isOpen ? 'minus' : 'plus'} size={18} />
+          </span>
         </button>
         {isOpen && (
-          <p id={`faq-panel-${idx}`} className="text-style-body px-5 pb-5 !text-[15px] !leading-[25px] sm:px-6 sm:pb-6">
+          <p
+            id={`faq-panel-${idx}`}
+            className="text-style-body px-4 pb-4 !text-[13.5px] !leading-[22px] sm:px-5 sm:pb-5 sm:!text-[14.5px] sm:!leading-[24px]"
+          >
             {item.a}
           </p>
         )}
@@ -39,7 +49,7 @@ export function Faq() {
   };
 
   return (
-    <div data-name="FAQ / List" className="mx-auto mt-10 grid max-w-[1200px] gap-3 lg:mt-14 lg:grid-cols-2 lg:items-start lg:gap-5">
+    <div data-name="FAQ / List" className="mx-auto mt-8 grid max-w-[1200px] gap-2.5 sm:mt-10 lg:mt-12 lg:grid-cols-2 lg:items-start lg:gap-4">
       <div className="flex flex-col gap-3">
         {leftFaqs.map((item, i) => renderFaqCard(item, i))}
       </div>
