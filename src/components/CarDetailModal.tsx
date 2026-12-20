@@ -113,44 +113,50 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
         aria-label={car.name}
         data-name="Car Detail Popup"
         onClick={(e) => e.stopPropagation()}
-        className="surface-card relative max-h-[calc(100dvh-28px)] w-full max-w-[960px] overflow-y-auto rounded-[12px] border border-[#323232] bg-[#141414] p-4 shadow-2xl sm:p-6"
+        className="surface-card relative max-h-[calc(100dvh-20px)] w-full max-w-[960px] overflow-x-hidden overflow-y-auto rounded-[10px] border border-[#323232] bg-[#141414] p-3.5 shadow-2xl sm:max-h-[calc(100dvh-28px)] sm:rounded-[12px] sm:p-6"
       >
-        <button
-          ref={closeRef}
-          type="button"
-          aria-label="Close car details"
-          onClick={onClose}
-          className="btn-round-arrow sticky top-0 float-right z-20 inline-flex h-9 w-9 items-center justify-center bg-[#141414]/90"
-        >
-          <FiX className="h-4 w-4" />
-        </button>
-
-        {/* Top Summary Header */}
-        <div className="pr-11">
-          <span className="text-style-eyebrow block !text-[11px] uppercase">
-            {car.brand} · {car.generation} · {car.owners} · {car.fuel}
-          </span>
-          <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-style-section-heading !text-[24px] sm:!text-[30px]">{car.name}</h2>
-            <span className="text-style-price shrink-0 !text-[26px] sm:!text-[30px]">{car.price}</span>
+        {/* Top Summary Header — clean flex row (no float/overflow bugs) */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <span className="text-style-eyebrow block !text-[10px] !leading-[15px] !tracking-[0.12em] uppercase sm:!text-[11px]">
+              {car.brand} · {car.owners} · {car.fuel}
+            </span>
+            <div className="mt-1 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+              <h2 className="text-style-section-heading !text-[20px] !leading-[1.2] sm:!text-[28px]">
+                {car.name}
+              </h2>
+              <span className="text-style-price shrink-0 !text-[22px] !leading-[1.2] sm:!text-[28px]">
+                {car.price}
+              </span>
+            </div>
           </div>
+
+          <button
+            ref={closeRef}
+            type="button"
+            aria-label="Close car details"
+            onClick={onClose}
+            className="btn-round-arrow inline-flex h-8 w-8 shrink-0 items-center justify-center bg-[#141414]/90 sm:h-9 sm:w-9"
+          >
+            <FiX className="h-4 w-4" />
+          </button>
         </div>
 
         {/* Image Gallery + Primary CTA Row */}
-        <div className="mt-4 grid gap-4 md:grid-cols-12">
-          <div className="md:col-span-8">
+        <div className="mt-3.5 grid gap-3 sm:mt-4 sm:gap-4 md:grid-cols-12">
+          <div className="min-w-0 md:col-span-8">
             <div className="relative overflow-hidden rounded-[8px] border border-[#2A2A2A] bg-black">
               <img
                 src={activePhoto.src}
                 alt={`${car.name} - ${activePhoto.label}`}
                 className="aspect-[16/9] w-full object-cover"
               />
-              <span className="absolute bottom-2.5 left-2.5 rounded-[6px] border border-[#383838] bg-black/75 px-2.5 py-0.5 text-[11px] text-[var(--color-gold-cream)]">
+              <span className="absolute bottom-2 left-2 rounded-[4px] border border-[#383838] bg-black/75 px-2 py-0.5 text-[10.5px] text-[var(--color-gold-cream)] sm:bottom-2.5 sm:left-2.5 sm:px-2.5 sm:text-[11px]">
                 {activePhoto.label}
               </span>
             </div>
 
-            <div className="no-scrollbar mt-2.5 flex gap-2 overflow-x-auto pb-1">
+            <div className="mt-2 grid grid-cols-4 gap-1.5 sm:mt-2.5 sm:flex sm:gap-2">
               {car.photos.map((item, idx) => {
                 const isSelected = activePhotoIdx === idx;
                 return (
@@ -158,7 +164,7 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
                     key={item.label}
                     type="button"
                     onClick={() => setActivePhotoIdx(idx)}
-                    className={`relative h-[52px] w-[84px] shrink-0 overflow-hidden rounded-[6px] border transition-colors ${
+                    className={`relative h-[46px] w-full overflow-hidden rounded-[6px] border transition-colors sm:h-[54px] sm:w-[86px] sm:shrink-0 ${
                       isSelected
                         ? 'border-[var(--color-gold-soft)]'
                         : 'border-[#2E2E2E] opacity-70 hover:opacity-100'
@@ -171,32 +177,36 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
             </div>
           </div>
 
-          <div className="flex flex-col justify-between gap-4 rounded-[8px] border border-[#2A2A2A] bg-[#181818] p-4 md:col-span-4">
+          <div className="min-w-0 flex flex-col justify-between gap-3 rounded-[8px] border border-[#2A2A2A] bg-[#181818] p-3.5 sm:gap-4 sm:p-4 md:col-span-4">
             <div>
-              <span className="text-style-eyebrow block !text-[10.5px] uppercase">Showroom Viewing</span>
-              <p className="mt-1.5 text-[13px] leading-[20px] text-[var(--color-grey-light)]">
+              <span className="text-style-eyebrow block !text-[10px] uppercase sm:!text-[10.5px]">
+                Showroom Viewing
+              </span>
+              <p className="mt-1 text-[12.5px] leading-[18px] text-[var(--color-grey-light)] sm:mt-1.5 sm:text-[13px] sm:leading-[20px]">
                 {car.year} · {car.kilometres} · {car.owners}
               </p>
-              <p className="mt-2 text-[12px] leading-[18px] text-[var(--color-grey-mid)]">
+              <p className="mt-1.5 text-[11.5px] leading-[17px] text-[var(--color-grey-mid)] sm:mt-2 sm:text-[12px] sm:leading-[18px]">
                 Inspected across {car.inspectionPointsCount} checkpoints at Techno Cars, Andheri West.
               </p>
             </div>
 
-            <div className="flex flex-col gap-2.5">
-              <button
-                type="button"
-                onClick={onContact}
-                className="btn-gold-filled text-style-button-filled inline-flex h-10 w-full items-center justify-center !rounded-[4px] px-4 uppercase tracking-[0.08em]"
-              >
-                Contact Us
-              </button>
-              <a
-                href={`mailto:tilak@technocars.in?subject=${encodeURIComponent(`Inquiry: ${car.name}`)}`}
-                className="btn-gold-outline text-style-button-outline inline-flex h-10 w-full items-center justify-center !rounded-[4px] px-4"
-              >
-                Schedule Test Drive
-              </a>
-              <p className="text-center text-[11.5px] text-[var(--color-grey-mid)]">
+            <div className="space-y-2">
+              <div className="grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-2.5">
+                <button
+                  type="button"
+                  onClick={onContact}
+                  className="btn-gold-filled text-style-button-filled inline-flex h-10 w-full items-center justify-center whitespace-nowrap !rounded-[4px] px-2 !text-[11.5px] uppercase tracking-[0.06em] sm:px-4 sm:!text-[12.5px] sm:tracking-[0.08em]"
+                >
+                  Contact Us
+                </button>
+                <a
+                  href={`mailto:tilak@technocars.in?subject=${encodeURIComponent(`Inquiry: ${car.name}`)}`}
+                  className="btn-gold-outline text-style-button-outline inline-flex h-10 w-full items-center justify-center whitespace-nowrap !rounded-[4px] px-2 !text-[11.5px] sm:px-4 sm:!text-[12.5px]"
+                >
+                  Test Drive
+                </a>
+              </div>
+              <p className="text-center text-[11px] text-[var(--color-grey-mid)] sm:text-[11.5px]">
                 Direct desk: {PHONE_PRIMARY}
               </p>
             </div>
@@ -204,22 +214,22 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
         </div>
 
         {/* Single Key Specs Grid (no duplicate Characteristics list) */}
-        <div className="mt-4 overflow-hidden rounded-[8px] border border-[#2A2A2A] bg-[#181818]">
+        <div className="mt-3.5 overflow-hidden rounded-[8px] border border-[#2A2A2A] bg-[#181818] sm:mt-4">
           <div className="grid grid-cols-2 divide-x divide-y divide-[#262626] sm:grid-cols-3 lg:grid-cols-4">
             {specs.map((spec) => (
-              <div key={spec.label} className="flex items-center gap-2.5 p-3">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border border-[#2E2E2E] bg-[#111111]">
+              <div key={spec.label} className="min-w-0 flex items-center gap-2 p-2.5 sm:gap-2.5 sm:p-3">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px] border border-[#2E2E2E] bg-[#111111] sm:h-8 sm:w-8">
                   {spec.icon}
                 </span>
-                <div className="min-w-0">
-                  <span className="block text-[10px] uppercase tracking-[0.08em] text-[var(--color-grey-mid)]">
+                <div className="min-w-0 flex-1">
+                  <span className="block truncate text-[9.5px] uppercase tracking-[0.06em] text-[var(--color-grey-mid)] sm:text-[10px] sm:tracking-[0.08em]">
                     {spec.label}
                   </span>
-                  <span className="mt-0.5 flex items-center gap-1.5 text-[12.5px] font-medium text-white">
+                  <span className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[11.5px] font-medium text-white sm:text-[12.5px]">
                     <span className="truncate">{spec.value}</span>
                     {spec.dotColor && (
                       <span
-                        className="inline-block h-3 w-3 shrink-0 rounded-full border border-white/30"
+                        className="inline-block h-2.5 w-2.5 shrink-0 rounded-full border border-white/30 sm:h-3 sm:w-3"
                         style={{ backgroundColor: spec.dotColor }}
                         aria-hidden="true"
                       />
@@ -232,26 +242,26 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
         </div>
 
         {/* Description Card with ABOUT CAR & INSPECTION REPORT tabs */}
-        <div className="mt-4 rounded-[8px] border border-[#2A2A2A] bg-[#181818] p-4 sm:p-5">
-          <div className="flex flex-col gap-3 border-b border-[#262626] pb-4 sm:flex-row sm:items-center sm:justify-between">
-            <h3 className="text-style-card-title !text-[19px]">Description</h3>
+        <div className="mt-3.5 min-w-0 rounded-[8px] border border-[#2A2A2A] bg-[#181818] p-3.5 sm:mt-4 sm:p-5">
+          <div className="flex flex-col gap-2.5 border-b border-[#262626] pb-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pb-4">
+            <h3 className="text-style-card-title !text-[17px] sm:!text-[19px]">Description</h3>
             <div
               role="tablist"
               aria-label="Vehicle details tabs"
-              className="inline-flex w-full rounded-[8px] border border-[#323232] bg-[#111111] p-1 sm:w-auto"
+              className="grid w-full grid-cols-2 rounded-[6px] border border-[#323232] bg-[#111111] p-1 sm:inline-flex sm:w-auto"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === 'about'}
                 onClick={() => setActiveTab('about')}
-                className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] transition-colors sm:flex-none ${
+                className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap !rounded-[4px] px-2 py-1.5 text-[10.5px] font-semibold tracking-[0.05em] transition-colors sm:px-3 sm:text-[11px] sm:tracking-[0.06em] ${
                   activeTab === 'about'
-                    ? 'btn-gold-filled !rounded-[4px] text-black'
+                    ? 'btn-gold-filled text-black'
                     : 'text-[var(--color-grey-light)] hover:text-white'
                 }`}
               >
-                <UiIcon name="car" size={14} stroke={activeTab === 'about' ? '#000000' : '#DCB189'} />
+                <UiIcon name="car" size={13} stroke={activeTab === 'about' ? '#000000' : '#DCB189'} />
                 <span>ABOUT CAR</span>
               </button>
               <button
@@ -259,14 +269,14 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
                 role="tab"
                 aria-selected={activeTab === 'inspection'}
                 onClick={() => setActiveTab('inspection')}
-                className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[11px] font-semibold tracking-[0.06em] transition-colors sm:flex-none ${
+                className={`inline-flex items-center justify-center gap-1.5 whitespace-nowrap !rounded-[4px] px-2 py-1.5 text-[10.5px] font-semibold tracking-[0.05em] transition-colors sm:px-3 sm:text-[11px] sm:tracking-[0.06em] ${
                   activeTab === 'inspection'
-                    ? 'btn-gold-filled !rounded-[4px] text-black'
+                    ? 'btn-gold-filled text-black'
                     : 'text-[var(--color-grey-light)] hover:text-white'
                 }`}
               >
-                <FiCheckCircle className="h-3.5 w-3.5" />
-                <span>INSPECTION REPORT</span>
+                <FiCheckCircle className="h-3.5 w-3.5 shrink-0" />
+                <span>INSPECTION</span>
               </button>
             </div>
           </div>
