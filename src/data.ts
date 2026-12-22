@@ -19,7 +19,7 @@ export interface Car {
   generation: string;
   trim: string;
   photo: string;
-  photos: { label: string; src: string }[];
+  photos: { label: string; src: string; objectPosition?: string; scale?: number }[];
   price: string;
   priceNumeric: number;
   year: string;
@@ -120,12 +120,13 @@ export const CARS: Car[] = [
     model: 'Mercedes-Benz C-Class',
     generation: 'W205 Facelift (2019+)',
     trim: 'Progressive / Avantgarde',
-    photo: '/assets/cars/mercedes-c-class-blue.jpg',
+    photo: '/assets/cars/c200-prime/01-front34.webp',
     photos: [
-      { label: 'Front 3/4', src: '/assets/cars/mercedes-c-class-blue.jpg' },
-      { label: 'Side Profile', src: '/assets/cars/mercedes-c-class-blue.jpg' },
-      { label: 'Cabin & Cockpit', src: '/assets/cars/mercedes-c-class-blue.jpg' },
-      { label: 'Rear 3/4', src: '/assets/cars/mercedes-c-class-blue.jpg' },
+      { label: 'Front 3/4', src: '/assets/cars/c200-prime/01-front34.webp' },
+      { label: 'Side Profile', src: '/assets/cars/c200-prime/02-side.webp' },
+      { label: 'Interior', src: '/assets/cars/c200-prime/03-interior.webp' },
+      { label: 'Front Detail', src: '/assets/cars/c200-prime/04-front.webp' },
+      { label: 'Rear 3/4', src: '/assets/cars/c200-prime/05-rear34.webp' },
     ],
     price: '₹32,50,000',
     priceNumeric: 3250000,
@@ -172,10 +173,10 @@ export const CARS: Car[] = [
     trim: 'Expression / Exclusive',
     photo: '/assets/cars/mercedes-e200.jpg',
     photos: [
-      { label: 'Front 3/4', src: '/assets/cars/mercedes-e200.jpg' },
-      { label: 'Executive Rear', src: '/assets/cars/mercedes-e200.jpg' },
-      { label: 'Dashboard & Screen', src: '/assets/cars/mercedes-e200.jpg' },
-      { label: 'Rear 3/4', src: '/assets/cars/mercedes-e200.jpg' },
+      { label: 'Full Exterior', src: '/assets/cars/mercedes-e200.jpg', objectPosition: '50% 50%', scale: 1 },
+      { label: 'Front Detail', src: '/assets/cars/mercedes-e200.jpg', objectPosition: '28% 58%', scale: 1.48 },
+      { label: 'Alloy & Side', src: '/assets/cars/mercedes-e200.jpg', objectPosition: '68% 66%', scale: 1.48 },
+      { label: 'Cabin & Roofline', src: '/assets/cars/mercedes-e200.jpg', objectPosition: '58% 36%', scale: 1.45 },
     ],
     price: '₹49,90,000',
     priceNumeric: 4990000,
@@ -222,10 +223,10 @@ export const CARS: Car[] = [
     trim: 'E350d Exclusive',
     photo: '/assets/cars/mercedes-e350.jpg',
     photos: [
-      { label: 'Front 3/4', src: '/assets/cars/mercedes-e350.jpg' },
-      { label: 'Side Profile', src: '/assets/cars/mercedes-e350.jpg' },
-      { label: 'Cabin & Trim', src: '/assets/cars/mercedes-e350.jpg' },
-      { label: 'Rear 3/4', src: '/assets/cars/mercedes-e350.jpg' },
+      { label: 'Full Exterior', src: '/assets/cars/mercedes-e350.jpg', objectPosition: '50% 50%', scale: 1 },
+      { label: 'Front Detail', src: '/assets/cars/mercedes-e350.jpg', objectPosition: '28% 58%', scale: 1.48 },
+      { label: 'Alloy & Side', src: '/assets/cars/mercedes-e350.jpg', objectPosition: '68% 66%', scale: 1.48 },
+      { label: 'Cabin & Roofline', src: '/assets/cars/mercedes-e350.jpg', objectPosition: '58% 36%', scale: 1.45 },
     ],
     price: '₹54,50,000',
     priceNumeric: 5450000,
@@ -272,10 +273,10 @@ export const CARS: Car[] = [
     trim: 'S350d L',
     photo: '/assets/cars/mercedes-s350.jpg',
     photos: [
-      { label: 'Front 3/4', src: '/assets/cars/mercedes-s350.jpg' },
-      { label: 'Executive Lounge', src: '/assets/cars/mercedes-s350.jpg' },
-      { label: 'Cockpit View', src: '/assets/cars/mercedes-s350.jpg' },
-      { label: 'Rear 3/4', src: '/assets/cars/mercedes-s350.jpg' },
+      { label: 'Full Exterior', src: '/assets/cars/mercedes-s350.jpg', objectPosition: '50% 50%', scale: 1 },
+      { label: 'Front Detail', src: '/assets/cars/mercedes-s350.jpg', objectPosition: '28% 58%', scale: 1.48 },
+      { label: 'Alloy & Side', src: '/assets/cars/mercedes-s350.jpg', objectPosition: '68% 66%', scale: 1.48 },
+      { label: 'Cabin & Roofline', src: '/assets/cars/mercedes-s350.jpg', objectPosition: '58% 36%', scale: 1.45 },
     ],
     price: '₹78,00,000',
     priceNumeric: 7800000,
@@ -322,10 +323,10 @@ export const CARS: Car[] = [
     trim: 'Cooper S',
     photo: '/assets/cars/mini-cooper.jpg',
     photos: [
-      { label: 'Front 3/4', src: '/assets/cars/mini-cooper.jpg' },
-      { label: 'Side Profile', src: '/assets/cars/mini-cooper.jpg' },
-      { label: 'Circular Cockpit', src: '/assets/cars/mini-cooper.jpg' },
-      { label: 'Union Jack Rear', src: '/assets/cars/mini-cooper.jpg' },
+      { label: 'Full Exterior', src: '/assets/cars/mini-cooper.jpg', objectPosition: '50% 50%', scale: 1 },
+      { label: 'Front Detail', src: '/assets/cars/mini-cooper.jpg', objectPosition: '30% 58%', scale: 1.48 },
+      { label: 'Alloy & Side', src: '/assets/cars/mini-cooper.jpg', objectPosition: '68% 66%', scale: 1.48 },
+      { label: 'Cabin & Roofline', src: '/assets/cars/mini-cooper.jpg', objectPosition: '54% 34%', scale: 1.45 },
     ],
     price: '₹34,90,000',
     priceNumeric: 3490000,
@@ -372,10 +373,10 @@ export const CARS: Car[] = [
     trim: 'V8 4WD',
     photo: '/assets/cars/land-cruiser.jpg',
     photos: [
-      { label: 'Front 3/4', src: '/assets/cars/land-cruiser.jpg' },
-      { label: 'Side Profile', src: '/assets/cars/land-cruiser.jpg' },
-      { label: '7-Seat Cabin', src: '/assets/cars/land-cruiser.jpg' },
-      { label: 'Rear 3/4', src: '/assets/cars/land-cruiser.jpg' },
+      { label: 'Full Exterior', src: '/assets/cars/land-cruiser.jpg', objectPosition: '50% 50%', scale: 1 },
+      { label: 'Front Detail', src: '/assets/cars/land-cruiser.jpg', objectPosition: '28% 56%', scale: 1.45 },
+      { label: 'Alloy & Side', src: '/assets/cars/land-cruiser.jpg', objectPosition: '68% 66%', scale: 1.45 },
+      { label: 'Cabin & Roofline', src: '/assets/cars/land-cruiser.jpg', objectPosition: '56% 36%', scale: 1.42 },
     ],
     price: '₹1,45,00,000',
     priceNumeric: 14500000,

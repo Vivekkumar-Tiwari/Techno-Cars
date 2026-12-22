@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FiCheckCircle, FiX } from 'react-icons/fi';
 import { FINANCING_PARTNERS, PHONE_PRIMARY } from '../data';
+import { LazyImage } from './LazyImage';
 
 const SELL_STEPS = [
   { num: '01', title: 'Enter Car Details' },
@@ -49,8 +50,8 @@ export function SellAndConsignSection() {
         <div className="surface-card mt-10 overflow-hidden rounded-[16px] bg-[#141414] lg:mt-12">
           {/* Top half: Showroom Consignment Showcase */}
           <div className="grid items-stretch gap-5 p-5 sm:p-7 lg:grid-cols-12 lg:gap-7 lg:p-9">
-            <div className="hover-glow group overflow-hidden rounded-[12px] border border-[#262626] lg:col-span-5">
-              <img
+            <div className="hover-glow group overflow-hidden rounded-[12px] border border-[#262626] bg-[#0e0e0e] lg:col-span-5">
+              <LazyImage
                 src="/assets/techno_cars_storefront.webp"
                 alt="Techno Cars Mumbai showroom storefront"
                 className="h-[220px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-[260px] lg:h-full lg:min-h-[290px]"
@@ -145,7 +146,7 @@ export function SellAndConsignSection() {
                 className="pointer-events-none absolute inset-x-10 top-[18%] h-[46%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(252,231,204,0.22)_0%,rgba(0,0,0,0)_72%)] blur-xl"
               />
               <div className="hero-car-floor-shadow pointer-events-none absolute bottom-1 left-1/2 h-9 w-[86%] -translate-x-1/2" />
-              <img
+              <LazyImage
                 src="/assets/cars-02.png"
                 alt="Sell your luxury car to Techno Cars"
                 className="relative z-10 max-h-[210px] w-auto object-contain drop-shadow-[0_12px_28px_rgba(214,161,122,0.28)] sm:max-h-[250px] lg:max-h-[270px]"

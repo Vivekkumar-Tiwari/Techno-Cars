@@ -232,7 +232,7 @@ export function LatestUpdates() {
                     muted
                     loop
                     playsInline
-                    preload="auto"
+                    preload="metadata"
                     onLoadedMetadata={(e) => {
                       if (e.currentTarget.currentTime === 0) {
                         e.currentTarget.currentTime = 0.01;

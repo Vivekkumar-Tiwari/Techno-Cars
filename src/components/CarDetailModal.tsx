@@ -21,16 +21,6 @@ interface CarDetailModalProps {
   onContact: () => void;
 }
 
-function formatINR(amount: number): string {
-  return `₹${Math.round(amount).toLocaleString('en-IN')}`;
-}
-
-function calculateMonthlyEmi(principal: number, annualRatePct = 9.25, months = 60): number {
-  const r = annualRatePct / 12 / 100;
-  const factor = Math.pow(1 + r, months);
-  return (principal * r * factor) / (factor - 1);
-}
-
 function MetricIcon({ icon }: { icon: InspectionMetric['icon'] }) {
   const cls = 'h-4 w-4 shrink-0 text-[var(--color-gold-soft)]';
   switch (icon) {
@@ -71,16 +61,12 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
     };
   }, [onClose]);
 
-  const activePhoto = car.photos[activePhotoIdx] ?? { label: 'Front 3/4', src: car.photo };
+  const galleryPhotos = car.photos.length > 0 ? car.photos : [{ label: '', src: car.photo }];
+  const activePhoto = galleryPhotos[activePhotoIdx] ?? galleryPhotos[0];
 
   const avgScore = Math.round(
     car.inspectionMetrics.reduce((acc, m) => acc + m.score, 0) / car.inspectionMetrics.length,
   );
-
-  const downPaymentPlans = [0, 10, 20, 30].map((pct) => ({
-    pct,
-    emi: formatINR(calculateMonthlyEmi(car.priceNumeric * (1 - pct / 100))),
-  }));
 
   const specs = [
     { label: 'Model', value: car.model, icon: <UiIcon name="car" size={16} /> },
@@ -148,33 +134,54 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
             <div className="relative overflow-hidden rounded-[8px] border border-[#2A2A2A] bg-black">
               <img
                 src={activePhoto.src}
-                alt={`${car.name} - ${activePhoto.label}`}
-                className="aspect-[16/9] w-full object-cover"
+                alt={`${car.name} - photo ${activePhotoIdx + 1}`}
+                decoding="async"
+                style={{
+                  objectPosition: activePhoto.objectPosition ?? '50% 50%',
+                  transform: `scale(${activePhoto.scale ?? 1})`,
+                  transformOrigin: activePhoto.objectPosition ?? '50% 50%',
+                }}
+                className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-out"
               />
-              <span className="absolute bottom-2 left-2 rounded-[4px] border border-[#383838] bg-black/75 px-2 py-0.5 text-[10.5px] text-[var(--color-gold-cream)] sm:bottom-2.5 sm:left-2.5 sm:px-2.5 sm:text-[11px]">
-                {activePhoto.label}
-              </span>
             </div>
 
-            <div className="mt-2 grid grid-cols-4 gap-1.5 sm:mt-2.5 sm:flex sm:gap-2">
-              {car.photos.map((item, idx) => {
-                const isSelected = activePhotoIdx === idx;
-                return (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => setActivePhotoIdx(idx)}
-                    className={`relative h-[46px] w-full overflow-hidden rounded-[6px] border transition-colors sm:h-[54px] sm:w-[86px] sm:shrink-0 ${
-                      isSelected
-                        ? 'border-[var(--color-gold-soft)]'
-                        : 'border-[#2E2E2E] opacity-70 hover:opacity-100'
-                    }`}
-                  >
-                    <img src={item.src} alt={item.label} className="h-full w-full object-cover" />
-                  </button>
-                );
-              })}
-            </div>
+            {galleryPhotos.length > 1 && (
+              <div
+                className={`mt-2 grid gap-1.5 sm:mt-2.5 sm:flex sm:gap-2 ${
+                  galleryPhotos.length >= 5 ? 'grid-cols-5' : 'grid-cols-4'
+                }`}
+              >
+                {galleryPhotos.map((item, idx) => {
+                  const isSelected = activePhotoIdx === idx;
+                  return (
+                    <button
+                      key={`${idx}-${item.src}-${item.label}`}
+                      type="button"
+                      aria-label={`View photo ${idx + 1}`}
+                      onClick={() => setActivePhotoIdx(idx)}
+                      className={`relative h-[46px] w-full overflow-hidden rounded-[6px] border transition-colors sm:h-[54px] sm:w-[86px] sm:shrink-0 ${
+                        isSelected
+                          ? 'border-[var(--color-gold-soft)]'
+                          : 'border-[#2E2E2E] opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={item.src}
+                        alt={`${car.name} view ${idx + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                        style={{
+                          objectPosition: item.objectPosition ?? '50% 50%',
+                          transform: `scale(${item.scale ?? 1})`,
+                          transformOrigin: item.objectPosition ?? '50% 50%',
+                        }}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           <div className="min-w-0 flex flex-col justify-between gap-3 rounded-[8px] border border-[#2A2A2A] bg-[#181818] p-3.5 sm:gap-4 sm:p-4 md:col-span-4">
@@ -292,23 +299,6 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
                     <li key={hl} className="text-style-bullet flex items-start gap-2.5 !text-[13px]">
                       <span className="gold-rule mt-[8px] h-[5px] w-[5px] shrink-0 rounded-full" />
                       <span>{hl}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-[8px] border border-[#2A2A2A] bg-[#121212] p-3.5 sm:p-4">
-                <h4 className="text-style-eyebrow !text-[10.5px] uppercase">
-                  Indicative Payment Plans (Saraswat Bank &amp; Partner Banks)
-                </h4>
-                <ul className="mt-2.5 space-y-1.5 text-[13px] text-[var(--color-grey-light)]">
-                  {downPaymentPlans.map((plan) => (
-                    <li
-                      key={plan.pct}
-                      className="flex items-center justify-between border-b border-[#242424] pb-1.5 last:border-b-0 last:pb-0"
-                    >
-                      <span>5 years with {plan.pct}% Down-Payment</span>
-                      <span className="font-semibold text-[var(--color-gold-cream)]">{plan.emi} / month</span>
                     </li>
                   ))}
                 </ul>

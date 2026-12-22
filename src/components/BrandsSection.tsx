@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { BRANDS } from '../data';
 import { BrandLogo } from './BrandLogo';
 
@@ -6,8 +7,31 @@ const ROW_ONE = BRANDS.slice(0, HALF);
 const ROW_TWO = BRANDS.slice(HALF);
 
 export function BrandsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(
+    () => typeof window === 'undefined' || !('IntersectionObserver' in window),
+  );
+
+  useEffect(() => {
+    if (visible) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [visible]);
+
   return (
     <section
+      ref={sectionRef}
       data-name="Brands"
       className="surface-black-carbon overflow-x-clip border-t border-[#262626] py-16 lg:py-[112px]"
     >
@@ -30,7 +54,7 @@ export function BrandsSection() {
                 data-name={idx < ROW_ONE.length ? `Brands / ${b.name}` : undefined}
                 className="brand-tile hover-glow surface-tile flex h-[84px] w-[124px] shrink-0 items-center justify-center rounded-[10px] px-4 sm:h-[100px] sm:w-[160px] sm:rounded-[12px]"
               >
-                <BrandLogo slug={b.slug} name={b.name} />
+                <BrandLogo slug={b.slug} name={b.name} loadMask={visible} />
               </div>
             ))}
           </div>
@@ -47,7 +71,7 @@ export function BrandsSection() {
                 data-name={idx < ROW_TWO.length ? `Brands / ${b.name}` : undefined}
                 className="brand-tile hover-glow surface-tile flex h-[84px] w-[124px] shrink-0 items-center justify-center rounded-[10px] px-4 sm:h-[100px] sm:w-[160px] sm:rounded-[12px]"
               >
-                <BrandLogo slug={b.slug} name={b.name} />
+                <BrandLogo slug={b.slug} name={b.name} loadMask={visible} />
               </div>
             ))}
           </div>
