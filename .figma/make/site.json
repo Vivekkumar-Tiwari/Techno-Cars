@@ -1,10 +1,14 @@
 {
-  "description": "Explore premium pre-owned cars in Mumbai, compare vehicle details and prices, and connect with Techno Cars for buying, financing, insurance, and automotive services.",
+  "title": "Techno Cars Mumbai | Certified Pre-Owned Luxury Cars in Andheri West",
+  "description": "Discover curated, single-owner pre-owned luxury cars in Mumbai at Techno Cars, Andheri West. 360° inspected Mercedes-Benz, Mini Cooper & luxury SUVs with Saraswat Bank financing, consignment, exchange, insurance & PPF. Trusted for 15+ years.",
   "icons": {
     "icon": "/assets/Techno%20Car%20fevicon.ico"
   },
+  "openGraph": {
+    "image": "https://techno-carss-ruby.vercel.app/assets/car-transparent.webp"
+  },
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

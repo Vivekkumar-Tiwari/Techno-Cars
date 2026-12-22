@@ -87,7 +87,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
     return html.replace(`<!-- ${slotName} -->`, content)
   }
 
-  const title = config.title ?? "Figma Make App"
+  const title = config.title ?? 'Techno Cars Mumbai | Certified Pre-Owned Luxury Cars in Andheri West'
   const description = config.description ?? ''
   // Imported HTML keeps its own favicon. New Makes use PNG because Google Search does not
   // support SVG favicons, even though browsers do.
@@ -131,14 +131,16 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         result = replaceHtmlCommentSlot(result, 'figma:body-start', bodyStart)
         result = replaceHtmlCommentSlot(result, 'figma:body-end', bodyEnd)
 
+        // index.html already declares canonical title, description, robots, favicon, Open Graph & Twitter tags.
+        // Only inject tags that are not already present in index.html to avoid duplicate/conflicting metadata.
         const tags: HtmlTagDescriptor[] = []
-        if (description) {
+        if (description && !/name=["']description["']/i.test(result)) {
           tags.push({ tag: 'meta', attrs: { name: 'description', content: description }, injectTo: 'head' })
         }
-        if (config.robots?.index === false) {
+        if (config.robots?.index === false && !/name=["']robots["']/i.test(result)) {
           tags.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' }, injectTo: 'head' })
         }
-        if (favicon) {
+        if (favicon && !/rel=["']icon["']/i.test(result)) {
           tags.push({
             tag: 'link',
             attrs: {
@@ -149,13 +151,13 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
             injectTo: 'head',
           })
         }
-        if (title) {
+        if (title && !/property=["']og:title["']/i.test(result)) {
           tags.push({ tag: 'meta', attrs: { property: 'og:title', content: title }, injectTo: 'head' })
         }
-        if (description) {
+        if (description && !/property=["']og:description["']/i.test(result)) {
           tags.push({ tag: 'meta', attrs: { property: 'og:description', content: description }, injectTo: 'head' })
         }
-        if (socialImage) {
+        if (socialImage && !/property=["']og:image["']/i.test(result)) {
           tags.push(
             { tag: 'meta', attrs: { property: 'og:image', content: socialImage }, injectTo: 'head' },
             { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
