@@ -7,6 +7,7 @@ import { Faq } from './components/Faq';
 import { HeroVisuals } from './components/HeroVisuals';
 import { Inventory } from './components/Inventory';
 import { LatestUpdates } from './components/LatestUpdates';
+import { LazyImage } from './components/LazyImage';
 import { ReviewsStrip } from './components/ReviewsStrip';
 import { FinancingSection, SellAndConsignSection } from './components/SellAndFinancingSection';
 import { FacebookLineIcon, InstagramLineIcon, ServiceIcon } from './components/ServiceIcons';
@@ -38,6 +39,7 @@ const CONTACT_ITEMS: { label: string; value: string; href: string; icon: UiIconN
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerScrolled, setHeaderScrolled] = useState(false);
   const [selectedCar, setSelectedCar] = useState<Car | null>(null);
 
   const handleSelectCar = (car: Car) => {
@@ -63,6 +65,14 @@ export default function App() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
+
+  // Transparent header at top of hero; solid blurred background once user scrolls.
+  useEffect(() => {
+    const onScroll = () => setHeaderScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Soft fade-in for sections as they scroll into view (hero is excluded; it animates on load).
   useEffect(() => {
@@ -96,7 +106,11 @@ export default function App() {
         {/* ================= HEADER ================= */}
         <header
           data-name="Header"
-          className="sticky top-0 z-40 w-full border-b border-[#262626] bg-black/90 backdrop-blur-md"
+          className={`fixed inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
+            headerScrolled || menuOpen
+              ? 'border-b border-[#262626] bg-black/90 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.45)]'
+              : 'border-b border-transparent bg-transparent'
+          }`}
         >
           <div className={`py-2.5 lg:py-3 ${WRAP}`}>
             <div className="flex items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-4">
@@ -263,7 +277,7 @@ export default function App() {
                       } ${i === 4 ? 'md:col-span-2' : ''}`}
                     >
                       <div className="relative h-[200px] w-full shrink-0 overflow-hidden border-b border-[#262626] bg-[#0E0E0E] sm:h-[220px]">
-                        <img
+                        <LazyImage
                           src={s.image}
                           alt={s.title}
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -307,10 +321,10 @@ export default function App() {
             <FinancingSection />
 
             {/* ================= ABOUT ================= */}
-            <section data-name="About" className={`surface-dark-cars border-t border-[#262626] ${SECTION_PAD}`}>
+            <section id="about" data-name="About" className={`surface-dark-cars border-t border-[#262626] ${SECTION_PAD}`}>
               <div className={`grid items-center gap-8 lg:grid-cols-12 lg:gap-12 ${WRAP}`}>
-                <div className="hover-glow group overflow-hidden rounded-[14px] border border-[#262626] lg:col-span-6">
-                  <img
+                <div className="hover-glow group overflow-hidden rounded-[14px] border border-[#262626] bg-[#0e0e0e] lg:col-span-6">
+                  <LazyImage
                     src="/assets/techno-cars-office-award.webp"
                     alt="Techno Cars office and awards"
                     className="h-[260px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-[340px] lg:h-[400px]"
@@ -332,7 +346,7 @@ export default function App() {
             </section>
 
             {/* ================= BEYOND THE PURCHASE ================= */}
-            <section data-name="Beyond the Purchase" className={`surface-black-carbon border-t border-[#262626] ${SECTION_PAD}`}>
+            <section id="beyond" data-name="Beyond the Purchase" className={`surface-black-carbon border-t border-[#262626] ${SECTION_PAD}`}>
               <div className={WRAP}>
                 <div className="mx-auto max-w-[760px] text-center">
                   <h2 className="text-style-section-heading">BEYOND THE PURCHASE</h2>
@@ -371,7 +385,7 @@ export default function App() {
             <ReviewsStrip />
 
             {/* ================= FOUNDER ================= */}
-            <section data-name="Founder" className={`surface-dark-cars border-t border-[#262626] ${SECTION_PAD}`}>
+            <section id="founder" data-name="Founder" className={`surface-dark-cars border-t border-[#262626] ${SECTION_PAD}`}>
               <div className={`grid items-center gap-8 lg:grid-cols-12 lg:gap-12 ${WRAP}`}>
                 <div data-name="Founder / Text" className="lg:col-span-6">
                   <span className="text-style-eyebrow !text-[11px] uppercase">Founder &amp; Proprietor</span>
@@ -389,9 +403,9 @@ export default function App() {
                 </div>
                 <div
                   data-name="Founder / Photo"
-                  className="hover-glow group relative overflow-hidden rounded-[14px] border border-[#262626] lg:col-span-6"
+                  className="hover-glow group relative overflow-hidden rounded-[14px] border border-[#262626] bg-[#0e0e0e] lg:col-span-6"
                 >
-                  <img
+                  <LazyImage
                     src="/assets/techno-cars-about.webp"
                     alt="Tilak Lakhani — Founder, Techno Cars"
                     className="h-[260px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 sm:h-[340px] lg:h-[400px]"
@@ -450,152 +464,286 @@ export default function App() {
         </section>
 
         {/* ================= FOOTER ================= */}
-        <footer data-name="Footer" className={`surface-black-carbon relative pt-16 pb-8 lg:pt-24 lg:pb-10 ${WRAP}`}>
-          <div className="gold-divider-thin absolute top-0 left-0 h-[1px] w-full" />
-          <div className="mx-auto flex max-w-[720px] flex-col items-center text-center">
-            <div data-name="Footer / Logo" className="inline-block">
-              <img src="/assets/techno-cars-logo.png" alt="Techno Cars" className="block h-auto w-[180px] sm:w-[216px]" />
+        <footer data-name="Footer" className="surface-black-carbon relative w-full pt-16 pb-8 lg:pt-24 lg:pb-10">
+          <div className="gold-divider-thin absolute inset-x-0 top-0 h-[1px] w-full" />
+          <div className={WRAP}>
+            <div className="mx-auto flex max-w-[720px] flex-col items-center text-center">
+              <div data-name="Footer / Logo" className="inline-block">
+                <LazyImage src="/assets/techno-cars-logo.png" alt="Techno Cars" className="block h-auto w-[180px] sm:w-[216px]" />
+              </div>
+              <p data-name="Footer / Address" className="text-style-footer-body mt-5 inline-flex items-start justify-center gap-2 text-left sm:items-center sm:text-center">
+                <span className="mt-[3px] sm:mt-0"><UiIcon name="pin" size={18} /></span>
+                <span>{ADDRESS}</span>
+              </p>
+              <p className="mt-1 text-[13px] text-[var(--color-grey-mid)]">{OPENING_HOURS}</p>
+              <a
+                href="#contact"
+                data-name="Footer / Button - Contact Us"
+                className="btn-gold-filled text-style-button-filled mt-7 inline-flex h-12 items-center justify-center !rounded-[4px] px-9 uppercase tracking-[0.08em]"
+              >
+                Contact Us
+              </a>
             </div>
-            <p data-name="Footer / Address" className="text-style-footer-body mt-5 inline-flex items-start justify-center gap-2 text-left sm:items-center sm:text-center">
-              <span className="mt-[3px] sm:mt-0"><UiIcon name="pin" size={18} /></span>
-              <span>{ADDRESS}</span>
-            </p>
-            <p className="mt-1 text-[13px] text-[var(--color-grey-mid)]">{OPENING_HOURS}</p>
-            <a
-              href="#contact"
-              data-name="Footer / Button - Contact Us"
-              className="btn-gold-filled text-style-button-filled mt-7 inline-flex h-12 items-center justify-center !rounded-[4px] px-9 uppercase tracking-[0.08em]"
+
+            {/* Structured Website Sitemap Grid */}
+            <nav
+              aria-label="Footer sitemap"
+              data-name="Footer / Sitemap"
+              className="mt-14 grid grid-cols-2 gap-8 border-t border-[#262626] pt-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-10"
             >
-              Contact Us
-            </a>
-          </div>
+              <div>
+                <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
+                  Explore
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-[13.5px] text-[var(--color-grey-light)]">
+                  <li>
+                    <a href="#top" className="transition-colors hover:text-[var(--color-gold-cream)]">Home</a>
+                  </li>
+                  <li>
+                    <a href="#cars" className="transition-colors hover:text-[var(--color-gold-cream)]">Currently in Inventory</a>
+                  </li>
+                  <li>
+                    <a href="#services" className="transition-colors hover:text-[var(--color-gold-cream)]">Our Services</a>
+                  </li>
+                  <li>
+                    <a href="#sell-car" className="transition-colors hover:text-[var(--color-gold-cream)]">Sell or Consign Your Car</a>
+                  </li>
+                  <li>
+                    <a href="#financing" className="transition-colors hover:text-[var(--color-gold-cream)]">Financing Solutions</a>
+                  </li>
+                </ul>
+              </div>
 
-          <div data-name="Footer / Wordmark" className="mt-12 overflow-hidden text-center lg:mt-16">
-            <div className="text-style-footer-watermark">TECHNO CARS</div>
-          </div>
+              <div>
+                <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
+                  Company
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-[13.5px] text-[var(--color-grey-light)]">
+                  <li>
+                    <a href="#about" className="transition-colors hover:text-[var(--color-gold-cream)]">About Techno Cars</a>
+                  </li>
+                  <li>
+                    <a href="#beyond" className="transition-colors hover:text-[var(--color-gold-cream)]">Beyond the Purchase</a>
+                  </li>
+                  <li>
+                    <a href="#reviews" className="transition-colors hover:text-[var(--color-gold-cream)]">Customer Reviews</a>
+                  </li>
+                  <li>
+                    <a href="#founder" className="transition-colors hover:text-[var(--color-gold-cream)]">The Founder</a>
+                  </li>
+                  <li>
+                    <a href="#updates" className="transition-colors hover:text-[var(--color-gold-cream)]">Latest Car Updates</a>
+                  </li>
+                </ul>
+              </div>
 
-          {/* Footer 5 Partner & Platform Logos Strip */}
-          <div
-            data-name="Footer / Partner Logos"
-            className="mt-10 border-t border-b border-[#262626] py-7 lg:mt-12"
-          >
-            <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
-              <div className="border-b border-[#262626] pb-3 lg:border-r lg:border-b-0 lg:pr-8 lg:pb-0">
-                <span className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
-                  Official Partners
+              <div>
+                <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
+                  Support &amp; Links
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-[13.5px] text-[var(--color-grey-light)]">
+                  <li>
+                    <a href="#faq" className="transition-colors hover:text-[var(--color-gold-cream)]">Frequently Asked Questions</a>
+                  </li>
+                  <li>
+                    <a href="#contact" className="transition-colors hover:text-[var(--color-gold-cream)]">Contact Showroom Desk</a>
+                  </li>
+                  <li>
+                    <a
+                      href={CARWALE_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-[var(--color-gold-cream)]"
+                    >
+                      CarWale Dealer Profile
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={GOOGLE_PROFILE_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-[var(--color-gold-cream)]"
+                    >
+                      Google Reviews (5.0 ★)
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.instagram.com/technocarsmumbai/?hl=en"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition-colors hover:text-[var(--color-gold-cream)]"
+                    >
+                      Instagram Showroom Reels
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
+                  Contact Desk
+                </h3>
+                <ul className="mt-4 space-y-2.5 text-[13.5px] text-[var(--color-grey-light)]">
+                  <li>
+                    <a
+                      href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
+                      className="transition-colors hover:text-[var(--color-gold-cream)]"
+                    >
+                      {PHONE_PRIMARY}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={`tel:${PHONE_SECONDARY.replace(/\s+/g, '')}`}
+                      className="transition-colors hover:text-[var(--color-gold-cream)]"
+                    >
+                      {PHONE_SECONDARY}
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="mailto:tilak@technocars.in"
+                      className="transition-colors hover:text-[var(--color-gold-cream)]"
+                    >
+                      tilak@technocars.in
+                    </a>
+                  </li>
+                  <li className="pt-1 text-[12.5px] leading-[19px] text-[var(--color-grey-mid)]">
+                    Andheri West, Mumbai – 400053
+                  </li>
+                </ul>
+              </div>
+            </nav>
+
+            <div data-name="Footer / Wordmark" className="mt-12 overflow-hidden text-center lg:mt-14">
+              <div className="text-style-footer-watermark">TECHNO CARS</div>
+            </div>
+
+            {/* Footer 5 Partner & Platform Logos Strip */}
+            <div
+              data-name="Footer / Partner Logos"
+              className="mt-10 border-t border-b border-[#262626] py-7 lg:mt-12"
+            >
+              <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
+                <div className="border-b border-[#262626] pb-3 lg:border-r lg:border-b-0 lg:pr-8 lg:pb-0">
+                  <span className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
+                    Official Partners
+                  </span>
+                </div>
+
+                <div className="grid w-full max-w-[980px] grid-cols-2 items-center justify-items-center gap-6 sm:grid-cols-3 lg:grid-cols-5">
+                  {/* 1. Saraswat Bank */}
+                  <div className="inline-flex items-center gap-2.5">
+                    <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
+                      <circle cx="16" cy="16" r="15" fill="#1D4ED8" />
+                      <path d="M16 6 L24 14 L16 26 L8 14 Z" fill="#FBBF24" />
+                      <circle cx="16" cy="14.5" r="3" fill="#1D4ED8" />
+                    </svg>
+                    <span className="text-[14px] font-bold tracking-wide text-white">
+                      Saraswat <span className="font-normal text-[var(--color-gold-cream)]">Bank</span>
+                    </span>
+                  </div>
+
+                  {/* 2. CarWale */}
+                  <a
+                    href={CARWALE_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
+                  >
+                    <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
+                      <rect x="2" y="5" width="28" height="22" rx="6" fill="#D9232E" />
+                      <path d="M9 19 L12 12 H20 L23 19 Z" fill="#FFFFFF" />
+                      <circle cx="12" cy="20" r="2" fill="#111111" />
+                      <circle cx="20" cy="20" r="2" fill="#111111" />
+                    </svg>
+                    <span className="text-[16px] font-bold tracking-wide text-white">
+                      car<span className="text-[#D9232E]">wale</span>
+                    </span>
+                  </a>
+
+                  {/* 3. Google */}
+                  <a
+                    href={GOOGLE_PROFILE_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
+                      <path
+                        fill="#4285F4"
+                        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
+                      />
+                      <path
+                        fill="#34A853"
+                        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
+                      />
+                      <path
+                        fill="#FBBC05"
+                        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
+                      />
+                      <path
+                        fill="#EA4335"
+                        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
+                      />
+                    </svg>
+                    <span className="text-[14px] font-semibold text-white">
+                      Google <span className="text-[#FBBC05]">5.0 ★</span>
+                    </span>
+                  </a>
+
+                  {/* 4. HDFC Bank */}
+                  <div className="inline-flex items-center gap-2">
+                    <svg viewBox="0 0 28 28" className="h-6 w-6 shrink-0" aria-hidden="true">
+                      <rect x="2" y="2" width="24" height="24" rx="3" fill="#ED232A" />
+                      <rect x="7" y="7" width="14" height="14" fill="#FFFFFF" />
+                      <rect x="10.5" y="10.5" width="7" height="7" fill="#004C8F" />
+                      <rect x="13" y="2" width="2" height="5" fill="#FFFFFF" />
+                      <rect x="13" y="21" width="2" height="5" fill="#FFFFFF" />
+                      <rect x="2" y="13" width="5" height="2" fill="#FFFFFF" />
+                      <rect x="21" y="13" width="5" height="2" fill="#FFFFFF" />
+                    </svg>
+                    <span className="text-[14px] font-bold tracking-wide text-white">HDFC BANK</span>
+                  </div>
+
+                  {/* 5. ICICI Bank */}
+                  <div className="col-span-2 inline-flex items-center gap-2 sm:col-span-1">
+                    <svg viewBox="0 0 28 28" className="h-6 w-6 shrink-0" aria-hidden="true">
+                      <circle cx="14" cy="14" r="13" fill="#F58220" />
+                      <path
+                        d="M14 5.5 C16.8 5.5 18.8 7.5 18.8 10.2 C18.8 13.4 14 15.8 14 22.5 C14 15.8 9.2 13.4 9.2 10.2 C9.2 7.5 11.2 5.5 14 5.5 Z"
+                        fill="#971422"
+                      />
+                      <circle cx="14" cy="10" r="2.1" fill="#FFFFFF" />
+                    </svg>
+                    <span className="text-[14px] font-bold tracking-wide text-white">ICICI Bank</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              data-name="Footer / Bottom Bar"
+              className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-between"
+            >
+              <p className="text-style-footer-muted">© Techno Cars. All rights reserved.</p>
+              <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+                <a
+                  href="https://www.instagram.com/technocarsmumbai/?hl=en"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-style-footer-muted inline-flex items-center gap-2 transition-colors hover:text-[var(--color-gold-cream)]"
+                >
+                  <InstagramLineIcon />
+                  <span>Techno Cars Mumbai</span>
+                </a>
+                <span className="text-style-footer-muted inline-flex items-center gap-2">
+                  <FacebookLineIcon />
+                  <span>Techno Cars</span>
                 </span>
               </div>
-
-              <div className="grid w-full max-w-[980px] grid-cols-2 items-center justify-items-center gap-6 sm:grid-cols-3 lg:grid-cols-5">
-                {/* 1. Saraswat Bank */}
-                <div className="inline-flex items-center gap-2.5">
-                  <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-                    <circle cx="16" cy="16" r="15" fill="#1D4ED8" />
-                    <path d="M16 6 L24 14 L16 26 L8 14 Z" fill="#FBBF24" />
-                    <circle cx="16" cy="14.5" r="3" fill="#1D4ED8" />
-                  </svg>
-                  <span className="text-[14px] font-bold tracking-wide text-white">
-                    Saraswat <span className="font-normal text-[var(--color-gold-cream)]">Bank</span>
-                  </span>
-                </div>
-
-                {/* 2. CarWale */}
-                <a
-                  href={CARWALE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
-                >
-                  <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-                    <rect x="2" y="5" width="28" height="22" rx="6" fill="#D9232E" />
-                    <path d="M9 19 L12 12 H20 L23 19 Z" fill="#FFFFFF" />
-                    <circle cx="12" cy="20" r="2" fill="#111111" />
-                    <circle cx="20" cy="20" r="2" fill="#111111" />
-                  </svg>
-                  <span className="text-[16px] font-bold tracking-wide text-white">
-                    car<span className="text-[#D9232E]">wale</span>
-                  </span>
-                </a>
-
-                {/* 3. Google */}
-                <a
-                  href={GOOGLE_PROFILE_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
-                >
-                  <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
-                    <path
-                      fill="#4285F4"
-                      d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
-                    />
-                    <path
-                      fill="#34A853"
-                      d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
-                    />
-                    <path
-                      fill="#FBBC05"
-                      d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
-                    />
-                    <path
-                      fill="#EA4335"
-                      d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
-                    />
-                  </svg>
-                  <span className="text-[14px] font-semibold text-white">
-                    Google <span className="text-[#FBBC05]">5.0 ★</span>
-                  </span>
-                </a>
-
-                {/* 4. HDFC Bank */}
-                <div className="inline-flex items-center gap-2">
-                  <svg viewBox="0 0 28 28" className="h-6 w-6 shrink-0" aria-hidden="true">
-                    <rect x="2" y="2" width="24" height="24" rx="3" fill="#ED232A" />
-                    <rect x="7" y="7" width="14" height="14" fill="#FFFFFF" />
-                    <rect x="10.5" y="10.5" width="7" height="7" fill="#004C8F" />
-                    <rect x="13" y="2" width="2" height="5" fill="#FFFFFF" />
-                    <rect x="13" y="21" width="2" height="5" fill="#FFFFFF" />
-                    <rect x="2" y="13" width="5" height="2" fill="#FFFFFF" />
-                    <rect x="21" y="13" width="5" height="2" fill="#FFFFFF" />
-                  </svg>
-                  <span className="text-[14px] font-bold tracking-wide text-white">HDFC BANK</span>
-                </div>
-
-                {/* 5. ICICI Bank */}
-                <div className="col-span-2 inline-flex items-center gap-2 sm:col-span-1">
-                  <svg viewBox="0 0 28 28" className="h-6 w-6 shrink-0" aria-hidden="true">
-                    <circle cx="14" cy="14" r="13" fill="#F58220" />
-                    <path
-                      d="M14 5.5 C16.8 5.5 18.8 7.5 18.8 10.2 C18.8 13.4 14 15.8 14 22.5 C14 15.8 9.2 13.4 9.2 10.2 C9.2 7.5 11.2 5.5 14 5.5 Z"
-                      fill="#971422"
-                    />
-                    <circle cx="14" cy="10" r="2.1" fill="#FFFFFF" />
-                  </svg>
-                  <span className="text-[14px] font-bold tracking-wide text-white">ICICI Bank</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            data-name="Footer / Bottom Bar"
-            className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-between"
-          >
-            <p className="text-style-footer-muted">© Techno Cars. All rights reserved.</p>
-            <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-              <a
-                href="https://www.instagram.com/technocarsmumbai/?hl=en"
-                target="_blank"
-                rel="noreferrer"
-                className="text-style-footer-muted inline-flex items-center gap-2 transition-colors hover:text-[var(--color-gold-cream)]"
-              >
-                <InstagramLineIcon />
-                <span>Techno Cars Mumbai</span>
-              </a>
-              <span className="text-style-footer-muted inline-flex items-center gap-2">
-                <FacebookLineIcon />
-                <span>Techno Cars</span>
-              </span>
             </div>
           </div>
         </footer>

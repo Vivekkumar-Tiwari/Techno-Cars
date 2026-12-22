@@ -9,6 +9,7 @@ import {
 } from 'react-icons/fi';
 import { RiSteering2Line } from 'react-icons/ri';
 import { CARS, type Car } from '../data';
+import { LazyImage } from './LazyImage';
 import { UiIcon } from './UiIcons';
 
 interface InventoryProps {
@@ -90,8 +91,8 @@ export function Inventory({ onSelectCar }: InventoryProps) {
                 className="inventory-card surface-card relative flex w-[280px] shrink-0 snap-start flex-col overflow-hidden rounded-[14px] p-3 text-left sm:w-[308px]"
               >
                 {/* Framed Image with showroom badge */}
-                <div className="relative overflow-hidden rounded-[10px] bg-black">
-                  <img
+                <div className="relative overflow-hidden rounded-[10px] bg-[#0e0e0e]">
+                  <LazyImage
                     src={car.photo}
                     alt={car.name}
                     className="aspect-[16/11] w-full object-cover"

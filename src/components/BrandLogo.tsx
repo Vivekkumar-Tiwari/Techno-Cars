@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 interface BrandLogoProps {
   slug: string;
   name: string;
+  loadMask?: boolean;
 }
 
 const MASK_BRAND_COLORS: Record<string, string> = {
@@ -286,7 +287,7 @@ const CUSTOM_BRAND_SVGS: Record<string, ReactElement> = {
   ),
 };
 
-export function BrandLogo({ slug, name }: BrandLogoProps) {
+export function BrandLogo({ slug, name, loadMask = true }: BrandLogoProps) {
   const customSvg = CUSTOM_BRAND_SVGS[slug];
   if (customSvg) {
     return (
@@ -298,6 +299,9 @@ export function BrandLogo({ slug, name }: BrandLogoProps) {
 
   const maskColor = MASK_BRAND_COLORS[slug];
   if (maskColor) {
+    if (!loadMask) {
+      return <div role="img" aria-label={`${name} logo`} className="h-9 w-16 sm:h-11 sm:w-20" />;
+    }
     return (
       <div
         role="img"

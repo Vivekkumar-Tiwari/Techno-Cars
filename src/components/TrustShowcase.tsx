@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FiArrowRight, FiExternalLink, FiStar } from 'react-icons/fi';
 import { CARWALE_URL, GOOGLE_PROFILE_URL } from '../data';
+import { LazyImage } from './LazyImage';
 
 const GOOGLE_LOGO_CDN = 'https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg';
 const CARWALE_LOGO_CDN = 'https://imgd.aeplcdn.com/0x0/cw/static/logo.svg';
@@ -36,7 +37,7 @@ export function TrustShowcase() {
                     <span className="text-[#EA4335]">e</span>
                   </div>
                 ) : (
-                  <img
+                  <LazyImage
                     src={GOOGLE_LOGO_CDN}
                     alt="Google"
                     onError={() => setGoogleImgFailed(true)}
@@ -110,7 +111,7 @@ export function TrustShowcase() {
                     car<span className="text-[#E63312]">wale</span>
                   </span>
                 ) : (
-                  <img
+                  <LazyImage
                     src={CARWALE_LOGO_CDN}
                     alt="CarWale"
                     onError={() => setCarwaleImgFailed(true)}
