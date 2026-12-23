@@ -95,6 +95,7 @@ export function Inventory({ onSelectCar }: InventoryProps) {
                   <LazyImage
                     src={car.photo}
                     alt={car.name}
+                    style={{ objectPosition: car.photos[0]?.objectPosition ?? '50% 50%' }}
                     className="aspect-[16/11] w-full object-cover"
                   />
 
