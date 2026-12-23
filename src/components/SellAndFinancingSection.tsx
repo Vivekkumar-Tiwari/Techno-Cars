@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
-import { FiCheckCircle, FiX } from 'react-icons/fi';
-import { FINANCING_PARTNERS, PHONE_PRIMARY } from '../data';
+import { PiHandshakeDuotone, PiTrendUpDuotone } from 'react-icons/pi';
+import { FINANCING_PARTNERS } from '../data';
 import { LazyImage } from './LazyImage';
 
 const SELL_STEPS = [
@@ -10,24 +9,6 @@ const SELL_STEPS = [
 ];
 
 export function SellAndConsignSection() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (!modalOpen) return;
-    setSubmitted(false);
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModalOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [modalOpen]);
-
   return (
     <section
       id="sell-car"
@@ -36,8 +17,7 @@ export function SellAndConsignSection() {
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[72px]">
         <div className="mx-auto max-w-[720px] text-center">
-          <span className="text-style-eyebrow uppercase">Consignment &amp; Direct Purchase</span>
-          <h2 className="text-style-section-heading mt-2">
+          <h2 className="text-style-section-heading">
             Sell or Consign Your <span className="text-style-gold-accent">Car</span>
           </h2>
           <p className="text-style-body mt-3 !text-[15px]">
@@ -49,37 +29,61 @@ export function SellAndConsignSection() {
         {/* Unified Consignment + 3-Step Selling Card */}
         <div className="surface-card mt-10 overflow-hidden rounded-[16px] bg-[#141414] lg:mt-12">
           {/* Top half: Showroom Consignment Showcase */}
-          <div className="grid items-stretch gap-5 p-5 sm:p-7 lg:grid-cols-12 lg:gap-7 lg:p-9">
+          <div className="grid items-stretch gap-3.5 p-4 sm:gap-5 sm:p-7 lg:grid-cols-12 lg:gap-7 lg:p-9">
             <div className="hover-glow group overflow-hidden rounded-[12px] border border-[#262626] bg-[#0e0e0e] lg:col-span-5">
               <LazyImage
                 src="/assets/techno_cars_storefront.webp"
                 alt="Techno Cars Mumbai showroom storefront"
-                className="h-[220px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-[260px] lg:h-full lg:min-h-[290px]"
+                className="h-[175px] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 sm:h-[260px] lg:h-full lg:min-h-[290px]"
               />
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              <article className="hover-glow surface-tile flex flex-col justify-between rounded-[12px] border-l-2 border-l-[var(--color-gold-deep)] p-5 sm:p-6">
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-7">
+              <article className="hover-glow surface-tile flex flex-col justify-between rounded-[12px] border-l-2 border-l-[var(--color-gold-deep)] p-4 sm:p-6">
                 <div>
-                  <span className="text-style-eyebrow !text-[10.5px] uppercase">Showroom Marketing</span>
-                  <h3 className="text-style-card-title mt-2 !text-[19px] !leading-[26px] text-[var(--color-gold-cream)]">
+                  <div className="mb-2.5 inline-flex items-center justify-center sm:mb-4">
+                    <span className="relative inline-flex origin-left scale-85 items-center justify-center sm:scale-100">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(252,231,204,0.22)_0%,rgba(199,134,97,0.08)_52%,rgba(0,0,0,0)_76%)] blur-md"
+                      />
+                      <PiHandshakeDuotone
+                        size={44}
+                        aria-hidden="true"
+                        className="relative text-[#E8BC91] drop-shadow-[0_1px_0_rgba(252,231,204,0.32)] drop-shadow-[0_8px_12px_rgba(0,0,0,0.75)] drop-shadow-[0_2px_8px_rgba(199,134,97,0.38)]"
+                      />
+                    </span>
+                  </div>
+                  <h3 className="text-style-card-title !text-[16.5px] !leading-[22px] text-[var(--color-gold-cream)] sm:!text-[19px] sm:!leading-[26px]">
                     Expert Car Consignment In Mumbai
                   </h3>
-                  <p className="text-style-body mt-2.5 !text-[14px] !leading-[22px]">
+                  <p className="text-style-body mt-1.5 !text-[13px] !leading-[20px] sm:mt-2.5 sm:!text-[14px] sm:!leading-[22px]">
                     Professional valuation, CarWale &amp; buyer-network marketing, negotiations, and complete RTO
                     ownership transfer paperwork handled seamlessly.
                   </p>
                 </div>
               </article>
 
-              <article className="hover-glow surface-tile flex flex-col justify-between rounded-[12px] border-l-2 border-l-[var(--color-gold-deep)] p-5 sm:p-6">
+              <article className="hover-glow surface-tile flex flex-col justify-between rounded-[12px] border-l-2 border-l-[var(--color-gold-deep)] p-4 sm:p-6">
                 <div>
-                  <span className="text-style-eyebrow !text-[10.5px] uppercase">Maximum Resale</span>
-                  <h3 className="text-style-card-title mt-2 !text-[19px] !leading-[26px] text-[var(--color-gold-cream)]">
+                  <div className="mb-2.5 inline-flex items-center justify-center sm:mb-4">
+                    <span className="relative inline-flex origin-left scale-85 items-center justify-center sm:scale-100">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(252,231,204,0.22)_0%,rgba(199,134,97,0.08)_52%,rgba(0,0,0,0)_76%)] blur-md"
+                      />
+                      <PiTrendUpDuotone
+                        size={44}
+                        aria-hidden="true"
+                        className="relative text-[#E8BC91] drop-shadow-[0_1px_0_rgba(252,231,204,0.32)] drop-shadow-[0_8px_12px_rgba(0,0,0,0.75)] drop-shadow-[0_2px_8px_rgba(199,134,97,0.38)]"
+                      />
+                    </span>
+                  </div>
+                  <h3 className="text-style-card-title !text-[16.5px] !leading-[22px] text-[var(--color-gold-cream)] sm:!text-[19px] sm:!leading-[26px]">
                     Sell Your Car For Maximum Value
                   </h3>
-                  <p className="text-style-body mt-2.5 !text-[14px] !leading-[22px]">
-                    Prime physical display at our Andheri West showroom paired with secure transaction handling — zero
+                  <p className="text-style-body mt-1.5 !text-[13px] !leading-[20px] sm:mt-2.5 sm:!text-[14px] sm:!leading-[22px]">
+                    Prime physical display at our Andheri West showroom paired with secure transaction handling - zero
                     upfront hassle until final delivery.
                   </p>
                 </div>
@@ -92,8 +96,7 @@ export function SellAndConsignSection() {
           {/* Bottom half: Compact Balanced 3-Step Process + Range Rover Velar (/assets/cars-02.png) */}
           <div className="grid items-center gap-8 p-5 sm:p-7 lg:grid-cols-12 lg:gap-10 lg:p-9">
             <div className="lg:col-span-7">
-              <span className="text-style-eyebrow !text-[10.5px] uppercase">Simple 3-Step Process</span>
-              <h3 className="text-style-section-heading mt-1.5 !text-[24px] sm:!text-[30px] lg:!text-[34px]">
+              <h3 className="text-style-section-heading !text-[24px] sm:!text-[30px] lg:!text-[34px]">
                 How To Sell Your Car To{' '}
                 <span className="text-style-gold-accent">Techno Cars?</span>
               </h3>
@@ -118,19 +121,12 @@ export function SellAndConsignSection() {
                 ))}
               </ol>
 
-              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(true)}
-                  className="btn-gold-filled text-style-button-filled inline-flex h-10 items-center justify-center whitespace-nowrap !rounded-[4px] px-3 !text-[11.5px] uppercase tracking-[0.06em] sm:h-11 sm:px-7 sm:!text-[13px] sm:tracking-[0.08em]"
-                >
-                  Get Valuation
-                </button>
+              <div className="mt-5 sm:mt-6">
                 <a
                   href="#contact"
-                  className="btn-gold-outline text-style-button-outline inline-flex h-10 items-center justify-center whitespace-nowrap !rounded-[4px] px-3 !text-[11.5px] uppercase tracking-[0.06em] sm:h-11 sm:px-7 sm:!text-[13px] sm:tracking-[0.08em]"
+                  className="btn-gold-filled text-style-button-filled inline-flex h-11 items-center justify-center whitespace-nowrap !rounded-[4px] px-6 !text-[12px] uppercase tracking-[0.07em] sm:px-8 sm:!text-[13px] sm:tracking-[0.08em]"
                 >
-                  Contact Us
+                  Contact Us to Get a Valuation
                 </a>
               </div>
             </div>
@@ -155,115 +151,11 @@ export function SellAndConsignSection() {
           </div>
         </div>
       </div>
-
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setModalOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Sell your car valuation"
-            onClick={(e) => e.stopPropagation()}
-            className="surface-card relative w-full max-w-[520px] rounded-[16px] p-6 sm:p-8"
-          >
-            <button
-              type="button"
-              aria-label="Close modal"
-              onClick={() => setModalOpen(false)}
-              className="btn-round-arrow absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center"
-            >
-              <FiX className="h-4 w-4" />
-            </button>
-
-            <span className="text-style-eyebrow uppercase">3-Step Car Valuation</span>
-            <h3 className="text-style-card-title mt-1 !text-[24px]">Sell Your Car To Techno Cars</h3>
-            <p className="mt-2 text-[14px] leading-[22px] text-[var(--color-grey-light)]">
-              Share your vehicle make, model, year, and kilometres. Our team will get back with a competitive showroom
-              valuation.
-            </p>
-
-            {submitted ? (
-              <div className="surface-tile mt-6 rounded-[12px] p-6 text-center">
-                <FiCheckCircle className="mx-auto h-10 w-10 text-emerald-400" />
-                <p className="mt-3 text-[16px] font-medium text-white">Valuation Request Received</p>
-                <p className="mt-1 text-[13px] text-[var(--color-grey-light)]">
-                  For immediate assistance, call Mr. Tilak directly on{' '}
-                  <a
-                    href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                    className="text-[var(--color-gold-cream)] underline"
-                  >
-                    {PHONE_PRIMARY}
-                  </a>
-                  .
-                </p>
-              </div>
-            ) : (
-              <form
-                className="mt-5 space-y-3.5"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-              >
-                <input
-                  type="text"
-                  required
-                  placeholder="Your Name"
-                  className="w-full rounded-[10px] border border-[#383838] bg-[#111111] px-4 py-2.5 text-[14px] text-white placeholder:text-[var(--color-grey-mid)] focus:border-[var(--color-gold-soft)] focus:outline-none"
-                />
-                <input
-                  type="tel"
-                  required
-                  placeholder="Mobile Number (+91)"
-                  className="w-full rounded-[10px] border border-[#383838] bg-[#111111] px-4 py-2.5 text-[14px] text-white placeholder:text-[var(--color-grey-mid)] focus:border-[var(--color-gold-soft)] focus:outline-none"
-                />
-                <input
-                  type="text"
-                  required
-                  placeholder="Car Model, Year & Kilometres (e.g. 2020 Mercedes E200, 28,000 km)"
-                  className="w-full rounded-[10px] border border-[#383838] bg-[#111111] px-4 py-2.5 text-[14px] text-white placeholder:text-[var(--color-grey-mid)] focus:border-[var(--color-gold-soft)] focus:outline-none"
-                />
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <button type="submit" className="btn-gold-filled text-style-button-filled h-11 flex-1 !rounded-[4px] px-6">
-                    Submit Request
-                  </button>
-                  <a
-                    href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                    className="btn-gold-outline text-style-button-outline inline-flex h-11 items-center justify-center !rounded-[4px] px-5"
-                  >
-                    Call
-                  </a>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
     </section>
   );
 }
 
 export function FinancingSection() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (!modalOpen) return;
-    setSubmitted(false);
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModalOpen(false);
-    };
-    document.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [modalOpen]);
-
   return (
     <section
       id="financing"
@@ -271,23 +163,14 @@ export function FinancingSection() {
       className="surface-dark-services border-t border-[#262626] py-10 sm:py-14 lg:py-20"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-[72px]">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-style-section-heading !text-[24px] sm:!text-[32px]">
-              Our Trusted Financing Partners
-            </h2>
-            <p className="text-style-body mt-1.5 !text-[14px] !leading-[22px]">
-              Our team works closely with <strong className="text-[var(--color-gold-cream)]">Saraswat Bank</strong>{' '}
-              and leading Indian banking partners as an authorised DSA to secure easy auto loan financing for you.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="btn-gold-filled text-style-button-filled inline-flex h-11 shrink-0 items-center justify-center !rounded-[4px] px-6"
-          >
-            CHECK ELIGIBILITY
-          </button>
+        <div>
+          <h2 className="text-style-section-heading !text-[24px] sm:!text-[32px]">
+            Our Trusted Financing Partners
+          </h2>
+          <p className="text-style-body mt-1.5 !text-[14px] !leading-[22px]">
+            Our team works closely with <strong className="text-[var(--color-gold-cream)]">Saraswat Bank</strong>{' '}
+            and leading Indian banking partners as an authorised DSA to secure easy auto loan financing for you.
+          </p>
         </div>
 
         <div className="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3.5">
@@ -320,92 +203,6 @@ export function FinancingSection() {
           ))}
         </div>
       </div>
-
-      {modalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          onClick={() => setModalOpen(false)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Check loan eligibility"
-            onClick={(e) => e.stopPropagation()}
-            className="surface-card relative w-full max-w-[520px] rounded-[16px] p-6 sm:p-8"
-          >
-            <button
-              type="button"
-              aria-label="Close modal"
-              onClick={() => setModalOpen(false)}
-              className="btn-round-arrow absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center"
-            >
-              <FiX className="h-4 w-4" />
-            </button>
-
-            <span className="text-style-eyebrow uppercase">Saraswat Bank &amp; DSA Auto Finance</span>
-            <h3 className="text-style-card-title mt-1 !text-[24px]">Check Auto Loan Eligibility</h3>
-            <p className="mt-2 text-[14px] leading-[22px] text-[var(--color-grey-light)]">
-              Share a few details and our authorised DSA desk will guide you on Saraswat Bank &amp; partner bank loan
-              options.
-            </p>
-
-            {submitted ? (
-              <div className="surface-tile mt-6 rounded-[12px] p-6 text-center">
-                <FiCheckCircle className="mx-auto h-10 w-10 text-emerald-400" />
-                <p className="mt-3 text-[16px] font-medium text-white">Eligibility Request Received</p>
-                <p className="mt-1 text-[13px] text-[var(--color-grey-light)]">
-                  For immediate assistance, call Mr. Tilak directly on{' '}
-                  <a
-                    href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                    className="text-[var(--color-gold-cream)] underline"
-                  >
-                    {PHONE_PRIMARY}
-                  </a>
-                  .
-                </p>
-              </div>
-            ) : (
-              <form
-                className="mt-5 space-y-3.5"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSubmitted(true);
-                }}
-              >
-                <input
-                  type="text"
-                  required
-                  placeholder="Your Name"
-                  className="w-full rounded-[10px] border border-[#383838] bg-[#111111] px-4 py-2.5 text-[14px] text-white placeholder:text-[var(--color-grey-mid)] focus:border-[var(--color-gold-soft)] focus:outline-none"
-                />
-                <input
-                  type="tel"
-                  required
-                  placeholder="Mobile Number (+91)"
-                  className="w-full rounded-[10px] border border-[#383838] bg-[#111111] px-4 py-2.5 text-[14px] text-white placeholder:text-[var(--color-grey-mid)] focus:border-[var(--color-gold-soft)] focus:outline-none"
-                />
-                <input
-                  type="text"
-                  required
-                  placeholder="Preferred Car & Approximate Loan Amount (₹)"
-                  className="w-full rounded-[10px] border border-[#383838] bg-[#111111] px-4 py-2.5 text-[14px] text-white placeholder:text-[var(--color-grey-mid)] focus:border-[var(--color-gold-soft)] focus:outline-none"
-                />
-                <div className="flex flex-wrap gap-3 pt-2">
-                  <button type="submit" className="btn-gold-filled text-style-button-filled h-11 flex-1 !rounded-[4px] px-6">
-                    Submit Request
-                  </button>
-                  <a
-                    href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                    className="btn-gold-outline text-style-button-outline inline-flex h-11 items-center justify-center !rounded-[4px] px-5"
-                  >
-                    Call
-                  </a>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
     </section>
   );
 }

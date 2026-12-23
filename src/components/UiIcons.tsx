@@ -1,4 +1,9 @@
 import type { ReactElement } from 'react';
+import {
+  PiEnvelopeSimpleDuotone,
+  PiMapPinDuotone,
+  PiPhoneCallDuotone,
+} from 'react-icons/pi';
 
 export type UiIconName =
   | 'pin' | 'phone' | 'mail' | 'globe' | 'chevron-left' | 'chevron-right'
@@ -56,6 +61,34 @@ export function UiIcon({
   size?: number;
   stroke?: string;
 }) {
+  if (name === 'pin') {
+    return (
+      <PiMapPinDuotone
+        size={size}
+        aria-hidden="true"
+        className="shrink-0 text-[#E8BC91] drop-shadow-[0_2px_6px_rgba(199,134,97,0.3)]"
+      />
+    );
+  }
+  if (name === 'phone') {
+    return (
+      <PiPhoneCallDuotone
+        size={size}
+        aria-hidden="true"
+        className="shrink-0 text-[#E8BC91] drop-shadow-[0_2px_6px_rgba(199,134,97,0.3)]"
+      />
+    );
+  }
+  if (name === 'mail') {
+    return (
+      <PiEnvelopeSimpleDuotone
+        size={size}
+        aria-hidden="true"
+        className="shrink-0 text-[#E8BC91] drop-shadow-[0_2px_6px_rgba(199,134,97,0.3)]"
+      />
+    );
+  }
+
   return (
     <svg
       width={size}

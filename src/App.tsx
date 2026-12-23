@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { FiArrowRight, FiMenu, FiX } from 'react-icons/fi';
+import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
+import { PiQuotesDuotone } from 'react-icons/pi';
 import { BrandsSection } from './components/BrandsSection';
 import { CarDetailModal } from './components/CarDetailModal';
 import { ContactForm } from './components/ContactForm';
@@ -18,9 +19,7 @@ import {
   ABOUT_PARAGRAPHS,
   ADDRESS,
   BEYOND_ITEMS,
-  CARWALE_URL,
   FOUNDER_PARAGRAPHS,
-  GOOGLE_PROFILE_URL,
   OPENING_HOURS,
   PHONE_PRIMARY,
   PHONE_SECONDARY,
@@ -37,10 +36,29 @@ const CONTACT_ITEMS: { label: string; value: string; href: string; icon: UiIconN
   { label: 'Email', value: 'tilak@technocars.in', href: 'mailto:tilak@technocars.in', icon: 'mail' },
 ];
 
+const SITEMAP_LINKS: { label: string; href: string }[] = [
+  { label: 'Home', href: '#top' },
+  { label: 'Inventory', href: '#cars' },
+  { label: 'Services', href: '#services' },
+  { label: 'Sell / Consign', href: '#sell-car' },
+  { label: 'Financing', href: '#financing' },
+  { label: 'About Us', href: '#about' },
+  { label: 'Beyond the Purchase', href: '#beyond' },
+  { label: 'Reviews', href: '#reviews' },
+  { label: 'The Founder', href: '#founder' },
+  { label: 'Updates', href: '#updates' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contact Us', href: '#contact' },
+];
+
+type LegalDoc = 'terms' | 'privacy' | null;
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const [selectedCar, setSelectedCar] = useState<Car | null>(null);
+  const [sitemapOpen, setSitemapOpen] = useState(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDoc>(null);
 
   const handleSelectCar = (car: Car) => {
     setMenuOpen(false);
@@ -58,13 +76,18 @@ export default function App() {
     }, 60);
   };
 
-  // Close mobile menu on Escape.
+  // Close mobile menu / legal modal on Escape.
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    if (!menuOpen && !legalDoc) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        setLegalDoc(null);
+      }
+    };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [menuOpen]);
+  }, [menuOpen, legalDoc]);
 
   // Transparent header at top of hero; solid blurred background once user scrolls.
   useEffect(() => {
@@ -136,16 +159,13 @@ export default function App() {
                 className="hidden items-center justify-center gap-10 lg:flex lg:justify-self-center"
               >
                 <a href="#cars" className="text-style-nav-link">
-                  Cars
+                  Inventory
                 </a>
-                <a href="#services" className="text-style-nav-link">
-                  Services
+                <a href="#about" className="text-style-nav-link">
+                  About Us
                 </a>
-                <a href="#financing" className="text-style-nav-link">
-                  Financing
-                </a>
-                <a href="#contact" className="text-style-nav-link">
-                  Contact
+                <a href="#updates" className="text-style-nav-link">
+                  Updates
                 </a>
               </nav>
 
@@ -194,16 +214,13 @@ export default function App() {
               >
                 <nav className="flex flex-col items-end gap-3 text-right">
                   <a href="#cars" onClick={() => setMenuOpen(false)} className="text-style-nav-link py-1">
-                    Cars
+                    Inventory
                   </a>
-                  <a href="#services" onClick={() => setMenuOpen(false)} className="text-style-nav-link py-1">
-                    Services
+                  <a href="#about" onClick={() => setMenuOpen(false)} className="text-style-nav-link py-1">
+                    About Us
                   </a>
-                  <a href="#financing" onClick={() => setMenuOpen(false)} className="text-style-nav-link py-1">
-                    Financing
-                  </a>
-                  <a href="#contact" onClick={() => setMenuOpen(false)} className="text-style-nav-link py-1">
-                    Contact
+                  <a href="#updates" onClick={() => setMenuOpen(false)} className="text-style-nav-link py-1">
+                    Updates
                   </a>
                 </nav>
               </div>
@@ -252,7 +269,7 @@ export default function App() {
             {/* ================= BRANDS ================= */}
             <BrandsSection />
 
-            {/* ================= SERVICES (Clean editorial cards directly under Brands) ================= */}
+            {/* ================= SERVICES (Minimal editorial layout, no stock photos) ================= */}
             <section
               id="services"
               data-name="Services"
@@ -260,56 +277,60 @@ export default function App() {
             >
               <div className={WRAP}>
                 <div className="mx-auto max-w-[700px] text-center">
-                  <span className="text-style-eyebrow uppercase">What We Offer</span>
-                  <h2 className="text-style-section-heading mt-2">Explore our services</h2>
+                  <h2 className="text-style-section-heading">Explore our services</h2>
                   <p className="text-style-body mt-3 !text-[15px]">
                     Every part of buying, financing, protecting, and owning your car handled with care.
                   </p>
                 </div>
 
-                <div className="mt-10 grid gap-5 md:grid-cols-2 lg:mt-14 lg:grid-cols-6 lg:gap-6">
-                  {SERVICES.map((s, i) => (
-                    <article
-                      key={s.title}
-                      data-name={`Service Card ${i + 1}`}
-                      className={`hover-glow surface-card group flex flex-col overflow-hidden rounded-[20px] ${
-                        i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
-                      } ${i === 4 ? 'md:col-span-2' : ''}`}
-                    >
-                      <div className="relative h-[200px] w-full shrink-0 overflow-hidden border-b border-[#262626] bg-[#0E0E0E] sm:h-[220px]">
-                        <LazyImage
-                          src={s.image}
-                          alt={s.title}
-                          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
-                      </div>
+                <div className="mt-8 overflow-hidden rounded-[16px] border border-[#2A2A2A] bg-[#141414] sm:mt-10 sm:rounded-[20px] lg:mt-14">
+                  <div className="grid divide-y divide-[#262626] md:grid-cols-2 lg:grid-cols-6">
+                    {SERVICES.map((s, i) => (
+                      <article
+                        key={s.title}
+                        data-name={`Service Card ${i + 1}`}
+                        className={`group relative flex flex-col justify-between p-4 transition-colors duration-300 hover:bg-[#191919] sm:p-6 lg:p-8 ${
+                          i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
+                        } ${i === 4 ? 'md:col-span-2' : ''} ${
+                          i === 1 ? 'md:border-l md:border-[#262626]' : ''
+                        } ${i === 2 ? 'lg:border-l lg:border-[#262626]' : ''} ${
+                          i === 3 ? 'md:border-l-0 lg:border-l-0' : ''
+                        } ${i === 4 ? 'lg:border-l lg:border-[#262626]' : ''}`}
+                      >
+                        <div className="gold-rule absolute top-0 left-0 h-[2px] w-full opacity-0 transition-opacity duration-300 group-hover:opacity-90" />
 
-                      <div className="flex flex-1 flex-col justify-between p-6">
                         <div>
-                          <h3 className="text-style-card-title !text-[19px] tracking-[0.04em]">{s.title}</h3>
-                          <p className="text-style-body mt-2 !text-[14.5px] !leading-[23px]">{s.line}</p>
-                          <ul className="mt-4 flex flex-col gap-2">
+                          <div className="flex items-start justify-between gap-3">
+                            <span className="inline-flex shrink-0 origin-left scale-90 items-center justify-center transition-transform duration-300 group-hover:-translate-y-0.5 sm:scale-100 sm:group-hover:scale-105">
+                              <ServiceIcon name={s.icon} size={52} />
+                            </span>
+                            <span
+                              className="text-[22px] leading-none font-normal tracking-[0.04em] text-[#2F2A26] transition-colors duration-300 group-hover:text-[var(--color-gold-deep)] sm:text-[32px]"
+                              style={{ fontFamily: 'var(--font-heading)' }}
+                            >
+                              {String(i + 1).padStart(2, '0')}
+                            </span>
+                          </div>
+
+                          <h3 className="text-style-card-title mt-3 !text-[16px] !leading-[22px] tracking-[0.05em] text-[var(--color-gold-cream)] sm:mt-6 sm:!text-[18px] sm:!leading-[26px]">
+                            {s.title}
+                          </h3>
+                          <p className="text-style-body mt-1.5 !text-[13px] !leading-[20px] sm:mt-2.5 sm:!text-[14.5px] sm:!leading-[23px]">{s.line}</p>
+
+                          <div className="my-3 h-[1px] w-10 bg-[var(--color-gold-deep)]/60 transition-all duration-300 group-hover:w-20 sm:my-5 sm:w-12" />
+
+                          <ul className="flex flex-col gap-1.5 sm:gap-2.5">
                             {s.points.map((pt) => (
-                              <li key={pt} className="text-style-bullet flex gap-2.5 !text-[13.5px]">
-                                <span className="gold-rule mt-[8px] h-[5px] w-[5px] shrink-0 rounded-full" />
+                              <li key={pt} className="text-style-bullet flex items-start gap-2 !text-[12.5px] !leading-[18px] sm:gap-2.5 sm:!text-[13.5px] sm:!leading-[21px]">
+                                <span className="gold-rule mt-[7px] h-[4.5px] w-[4.5px] shrink-0 rounded-full sm:mt-[8px] sm:h-[5px] sm:w-[5px]" />
                                 <span>{pt}</span>
                               </li>
                             ))}
                           </ul>
                         </div>
-
-                        <div className="mt-6 flex justify-end border-t border-[#262626] pt-4">
-                          <a
-                            href={s.ctaHref}
-                            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--color-gold-soft)] transition-colors hover:text-[var(--color-gold-cream)]"
-                          >
-                            <span>{s.ctaLabel}</span>
-                            <FiArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
-                          </a>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
+                      </article>
+                    ))}
+                  </div>
                 </div>
               </div>
             </section>
@@ -331,8 +352,7 @@ export default function App() {
                   />
                 </div>
                 <div data-name="About / Text" className="lg:col-span-6">
-                  <span className="text-style-eyebrow !text-[11px] uppercase">15+ Years In Mumbai</span>
-                  <h2 className="text-style-section-heading mt-2 !text-[28px] sm:!text-[36px] lg:!text-[42px]">
+                  <h2 className="text-style-section-heading !text-[28px] sm:!text-[36px] lg:!text-[42px]">
                     About Techno Cars
                   </h2>
                   <div className="mt-5 flex flex-col gap-4">
@@ -363,8 +383,8 @@ export default function App() {
                       data-name={`Beyond / Item ${i + 1} - ${item.title}`}
                       className="hover-glow surface-tile rounded-[10px] p-4 sm:rounded-[14px] sm:p-6"
                     >
-                      <div className="inline-flex items-center justify-center">
-                        <ServiceIcon name={item.icon} size={36} />
+                      <div className="inline-flex items-center justify-center transition-transform duration-300 hover:-translate-y-0.5 hover:scale-105">
+                        <ServiceIcon name={item.icon} size={48} />
                       </div>
                       <h3 className="text-style-tile-label mt-3 !text-[16px] !leading-[22px] sm:mt-5 sm:!text-[20px] sm:!leading-[28px]">
                         {item.title}
@@ -386,35 +406,52 @@ export default function App() {
 
             {/* ================= FOUNDER ================= */}
             <section id="founder" data-name="Founder" className={`surface-dark-cars border-t border-[#262626] ${SECTION_PAD}`}>
-              <div className={`grid items-center gap-8 lg:grid-cols-12 lg:gap-12 ${WRAP}`}>
-                <div data-name="Founder / Text" className="lg:col-span-6">
-                  <span className="text-style-eyebrow !text-[11px] uppercase">Founder &amp; Proprietor</span>
-                  <h2 className="text-style-section-heading mt-2 !text-[28px] sm:!text-[36px] lg:!text-[42px]">
+              <div className={WRAP}>
+                <div className="mx-auto max-w-[760px] text-center">
+                  <h2 className="text-style-section-heading !text-[28px] sm:!text-[36px] lg:!text-[42px]">
                     The Founder
                   </h2>
-                  <p className="text-style-subheading mt-3 !text-[20px] sm:!text-[24px]">
+                  <p className="text-style-subheading mt-3 !text-[19px] sm:!text-[23px]">
                     A passion for automobiles. A commitment to people.
                   </p>
-                  <div className="mt-5 flex flex-col gap-4">
-                    {FOUNDER_PARAGRAPHS.map((p) => (
-                      <p key={p} className="text-style-body !text-[15px] !leading-[26px]">{p}</p>
-                    ))}
-                  </div>
                 </div>
-                <div
-                  data-name="Founder / Photo"
-                  className="hover-glow group relative overflow-hidden rounded-[14px] border border-[#262626] bg-[#0e0e0e] lg:col-span-6"
-                >
-                  <LazyImage
-                    src="/assets/techno-cars-about.webp"
-                    alt="Tilak Lakhani — Founder, Techno Cars"
-                    className="h-[260px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 sm:h-[340px] lg:h-[400px]"
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-                  <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between">
-                    <div>
-                      <span className="text-style-eyebrow block !text-[10.5px]">FOUNDER &amp; PROPRIETOR</span>
-                      <span className="text-style-card-title !text-[21px]">Tilak Lakhani</span>
+
+                <div className="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-12">
+                  <div
+                    data-name="Founder / Photo"
+                    className="hover-glow group overflow-hidden rounded-[14px] border border-[#262626] bg-[#0e0e0e] lg:col-span-5"
+                  >
+                    <LazyImage
+                      src="/assets/techno-cars-about.webp"
+                      alt="Tilak Lakhani - Founder, Techno Cars"
+                      className="h-[260px] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 sm:h-[320px] lg:h-[330px]"
+                    />
+                  </div>
+
+                  <div data-name="Founder / Text" className="lg:col-span-7">
+                    <div className="mb-2 flex justify-start">
+                      <PiQuotesDuotone
+                        size={48}
+                        aria-hidden="true"
+                        className="rotate-180 text-[#E8BC91]/75 drop-shadow-[0_2px_10px_rgba(199,134,97,0.3)]"
+                      />
+                    </div>
+                    <div className="flex flex-col gap-4">
+                      {FOUNDER_PARAGRAPHS.map((p) => (
+                        <p key={p} className="text-style-body !text-[15.5px] !leading-[28px] lg:!text-[17px] lg:!leading-[31px]">
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                    <div className="mt-2 flex items-center justify-between gap-4">
+                      <p className="text-[17px] font-semibold italic tracking-[0.01em] text-[var(--color-gold-cream)] lg:text-[19px]">
+                        Tilak Lakhani, Founder &amp; Proprietor
+                      </p>
+                      <PiQuotesDuotone
+                        size={48}
+                        aria-hidden="true"
+                        className="shrink-0 text-[#E8BC91]/75 drop-shadow-[0_2px_10px_rgba(199,134,97,0.3)]"
+                      />
                     </div>
                   </div>
                 </div>
@@ -427,7 +464,7 @@ export default function App() {
             {/* ================= CONTACT (Simple Google Review link + Elevated Contact Form) ================= */}
             <section id="contact" data-name="Contact" className={`surface-black-carbon border-t border-[#262626] ${SECTION_PAD}`}>
               <div className={WRAP}>
-                <h2 className="text-style-section-heading text-center">Contact</h2>
+                <h2 className="text-style-section-heading text-center">Contact Us</h2>
                 <div className="mt-10 grid gap-4 sm:grid-cols-3 lg:mt-14 lg:gap-6">
                   <ContactForm />
 
@@ -485,265 +522,91 @@ export default function App() {
               </a>
             </div>
 
-            {/* Structured Website Sitemap Grid */}
-            <nav
-              aria-label="Footer sitemap"
-              data-name="Footer / Sitemap"
-              className="mt-14 grid grid-cols-2 gap-8 border-t border-[#262626] pt-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-10"
+            {/* Single-page Footer Links (divider after Contact Us button only) */}
+            <div
+              data-name="Footer / Single Page Links"
+              className="mt-14 border-t border-[#262626] pt-8 lg:mt-16"
             >
-              <div>
-                <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
-                  Explore
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-[13.5px] text-[var(--color-grey-light)]">
-                  <li>
-                    <a href="#top" className="transition-colors hover:text-[var(--color-gold-cream)]">Home</a>
-                  </li>
-                  <li>
-                    <a href="#cars" className="transition-colors hover:text-[var(--color-gold-cream)]">Currently in Inventory</a>
-                  </li>
-                  <li>
-                    <a href="#services" className="transition-colors hover:text-[var(--color-gold-cream)]">Our Services</a>
-                  </li>
-                  <li>
-                    <a href="#sell-car" className="transition-colors hover:text-[var(--color-gold-cream)]">Sell or Consign Your Car</a>
-                  </li>
-                  <li>
-                    <a href="#financing" className="transition-colors hover:text-[var(--color-gold-cream)]">Financing Solutions</a>
-                  </li>
-                </ul>
+              <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
+                <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-[13.5px] text-[var(--color-grey-light)]">
+                  <button
+                    type="button"
+                    onClick={() => setLegalDoc('terms')}
+                    className="transition-colors hover:text-[var(--color-gold-cream)]"
+                  >
+                    Terms &amp; Conditions
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setLegalDoc('privacy')}
+                    className="transition-colors hover:text-[var(--color-gold-cream)]"
+                  >
+                    Privacy Policy
+                  </button>
+                  <button
+                    type="button"
+                    aria-expanded={sitemapOpen}
+                    onClick={() => setSitemapOpen((prev) => !prev)}
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--color-gold-cream)]"
+                  >
+                    <span>Sitemap</span>
+                    <FiChevronDown
+                      aria-hidden="true"
+                      className={`h-4 w-4 transition-transform duration-200 ${sitemapOpen ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13.5px] text-[var(--color-grey-light)]">
+                  <a
+                    href="https://www.instagram.com/technocarsmumbai/?hl=en"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[var(--color-gold-cream)]"
+                  >
+                    <InstagramLineIcon />
+                    <span>Instagram</span>
+                  </a>
+                  <span className="inline-flex items-center gap-2 text-[var(--color-grey-light)]">
+                    <FacebookLineIcon />
+                    <span>Facebook</span>
+                  </span>
+                </div>
               </div>
 
-              <div>
-                <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
-                  Company
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-[13.5px] text-[var(--color-grey-light)]">
-                  <li>
-                    <a href="#about" className="transition-colors hover:text-[var(--color-gold-cream)]">About Techno Cars</a>
-                  </li>
-                  <li>
-                    <a href="#beyond" className="transition-colors hover:text-[var(--color-gold-cream)]">Beyond the Purchase</a>
-                  </li>
-                  <li>
-                    <a href="#reviews" className="transition-colors hover:text-[var(--color-gold-cream)]">Customer Reviews</a>
-                  </li>
-                  <li>
-                    <a href="#founder" className="transition-colors hover:text-[var(--color-gold-cream)]">The Founder</a>
-                  </li>
-                  <li>
-                    <a href="#updates" className="transition-colors hover:text-[var(--color-gold-cream)]">Latest Car Updates</a>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
-                  Support &amp; Links
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-[13.5px] text-[var(--color-grey-light)]">
-                  <li>
-                    <a href="#faq" className="transition-colors hover:text-[var(--color-gold-cream)]">Frequently Asked Questions</a>
-                  </li>
-                  <li>
-                    <a href="#contact" className="transition-colors hover:text-[var(--color-gold-cream)]">Contact Showroom Desk</a>
-                  </li>
-                  <li>
-                    <a
-                      href={CARWALE_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="transition-colors hover:text-[var(--color-gold-cream)]"
-                    >
-                      CarWale Dealer Profile
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={GOOGLE_PROFILE_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="transition-colors hover:text-[var(--color-gold-cream)]"
-                    >
-                      Google Reviews (5.0 ★)
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://www.instagram.com/technocarsmumbai/?hl=en"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="transition-colors hover:text-[var(--color-gold-cream)]"
-                    >
-                      Instagram Showroom Reels
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
-                  Contact Desk
-                </h3>
-                <ul className="mt-4 space-y-2.5 text-[13.5px] text-[var(--color-grey-light)]">
-                  <li>
-                    <a
-                      href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                      className="transition-colors hover:text-[var(--color-gold-cream)]"
-                    >
-                      {PHONE_PRIMARY}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href={`tel:${PHONE_SECONDARY.replace(/\s+/g, '')}`}
-                      className="transition-colors hover:text-[var(--color-gold-cream)]"
-                    >
-                      {PHONE_SECONDARY}
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:tilak@technocars.in"
-                      className="transition-colors hover:text-[var(--color-gold-cream)]"
-                    >
-                      tilak@technocars.in
-                    </a>
-                  </li>
-                  <li className="pt-1 text-[12.5px] leading-[19px] text-[var(--color-grey-mid)]">
-                    Andheri West, Mumbai – 400053
-                  </li>
-                </ul>
-              </div>
-            </nav>
+              {sitemapOpen && (
+                <nav
+                  aria-label="Footer sitemap"
+                  data-name="Footer / Sitemap"
+                  className="mt-6 rounded-[12px] border border-[#262626] bg-[#111111]/85 p-5 sm:p-6"
+                >
+                  <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-[13px] text-[var(--color-grey-light)] sm:grid-cols-3 lg:grid-cols-6">
+                    {SITEMAP_LINKS.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          onClick={() => setSitemapOpen(false)}
+                          className="transition-colors hover:text-[var(--color-gold-cream)]"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
+            </div>
 
             <div data-name="Footer / Wordmark" className="mt-12 overflow-hidden text-center lg:mt-14">
               <div className="text-style-footer-watermark">TECHNO CARS</div>
             </div>
 
-            {/* Footer 5 Partner & Platform Logos Strip */}
-            <div
-              data-name="Footer / Partner Logos"
-              className="mt-10 border-t border-b border-[#262626] py-7 lg:mt-12"
-            >
-              <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
-                <div className="border-b border-[#262626] pb-3 lg:border-r lg:border-b-0 lg:pr-8 lg:pb-0">
-                  <span className="text-[11px] font-semibold tracking-[0.18em] text-[var(--color-gold-mid)] uppercase">
-                    Official Partners
-                  </span>
-                </div>
-
-                <div className="grid w-full max-w-[980px] grid-cols-2 items-center justify-items-center gap-6 sm:grid-cols-3 lg:grid-cols-5">
-                  {/* 1. Saraswat Bank */}
-                  <div className="inline-flex items-center gap-2.5">
-                    <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-                      <circle cx="16" cy="16" r="15" fill="#1D4ED8" />
-                      <path d="M16 6 L24 14 L16 26 L8 14 Z" fill="#FBBF24" />
-                      <circle cx="16" cy="14.5" r="3" fill="#1D4ED8" />
-                    </svg>
-                    <span className="text-[14px] font-bold tracking-wide text-white">
-                      Saraswat <span className="font-normal text-[var(--color-gold-cream)]">Bank</span>
-                    </span>
-                  </div>
-
-                  {/* 2. CarWale */}
-                  <a
-                    href={CARWALE_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
-                  >
-                    <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-                      <rect x="2" y="5" width="28" height="22" rx="6" fill="#D9232E" />
-                      <path d="M9 19 L12 12 H20 L23 19 Z" fill="#FFFFFF" />
-                      <circle cx="12" cy="20" r="2" fill="#111111" />
-                      <circle cx="20" cy="20" r="2" fill="#111111" />
-                    </svg>
-                    <span className="text-[16px] font-bold tracking-wide text-white">
-                      car<span className="text-[#D9232E]">wale</span>
-                    </span>
-                  </a>
-
-                  {/* 3. Google */}
-                  <a
-                    href={GOOGLE_PROFILE_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
-                      <path
-                        fill="#4285F4"
-                        d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"
-                      />
-                      <path
-                        fill="#EA4335"
-                        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"
-                      />
-                    </svg>
-                    <span className="text-[14px] font-semibold text-white">
-                      Google <span className="text-[#FBBC05]">5.0 ★</span>
-                    </span>
-                  </a>
-
-                  {/* 4. HDFC Bank */}
-                  <div className="inline-flex items-center gap-2">
-                    <svg viewBox="0 0 28 28" className="h-6 w-6 shrink-0" aria-hidden="true">
-                      <rect x="2" y="2" width="24" height="24" rx="3" fill="#ED232A" />
-                      <rect x="7" y="7" width="14" height="14" fill="#FFFFFF" />
-                      <rect x="10.5" y="10.5" width="7" height="7" fill="#004C8F" />
-                      <rect x="13" y="2" width="2" height="5" fill="#FFFFFF" />
-                      <rect x="13" y="21" width="2" height="5" fill="#FFFFFF" />
-                      <rect x="2" y="13" width="5" height="2" fill="#FFFFFF" />
-                      <rect x="21" y="13" width="5" height="2" fill="#FFFFFF" />
-                    </svg>
-                    <span className="text-[14px] font-bold tracking-wide text-white">HDFC BANK</span>
-                  </div>
-
-                  {/* 5. ICICI Bank */}
-                  <div className="col-span-2 inline-flex items-center gap-2 sm:col-span-1">
-                    <svg viewBox="0 0 28 28" className="h-6 w-6 shrink-0" aria-hidden="true">
-                      <circle cx="14" cy="14" r="13" fill="#F58220" />
-                      <path
-                        d="M14 5.5 C16.8 5.5 18.8 7.5 18.8 10.2 C18.8 13.4 14 15.8 14 22.5 C14 15.8 9.2 13.4 9.2 10.2 C9.2 7.5 11.2 5.5 14 5.5 Z"
-                        fill="#971422"
-                      />
-                      <circle cx="14" cy="10" r="2.1" fill="#FFFFFF" />
-                    </svg>
-                    <span className="text-[14px] font-bold tracking-wide text-white">ICICI Bank</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <div
               data-name="Footer / Bottom Bar"
-              className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-between"
+              className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-[#262626] pt-6 text-center sm:flex-row sm:text-left"
             >
-              <p className="text-style-footer-muted">© Techno Cars. All rights reserved.</p>
-              <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
-                <a
-                  href="https://www.instagram.com/technocarsmumbai/?hl=en"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-style-footer-muted inline-flex items-center gap-2 transition-colors hover:text-[var(--color-gold-cream)]"
-                >
-                  <InstagramLineIcon />
-                  <span>Techno Cars Mumbai</span>
-                </a>
-                <span className="text-style-footer-muted inline-flex items-center gap-2">
-                  <FacebookLineIcon />
-                  <span>Techno Cars</span>
-                </span>
-              </div>
+              <p className="text-style-footer-muted">Techno Cars. All rights reserved.</p>
+              <p className="text-style-footer-muted">Andheri West, Mumbai</p>
             </div>
           </div>
         </footer>
@@ -755,6 +618,72 @@ export default function App() {
           onClose={handleCloseCarModal}
           onContact={handleContactFromModal}
         />
+      )}
+
+      {legalDoc && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          onClick={() => setLegalDoc(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={legalDoc === 'terms' ? 'Terms and Conditions' : 'Privacy Policy'}
+            onClick={(e) => e.stopPropagation()}
+            className="surface-card relative max-h-[85vh] w-full max-w-[600px] overflow-y-auto rounded-[16px] p-6 sm:p-8"
+          >
+            <button
+              type="button"
+              aria-label="Close legal document"
+              onClick={() => setLegalDoc(null)}
+              className="btn-round-arrow absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center"
+            >
+              <FiX className="h-4 w-4" />
+            </button>
+
+            <h3 className="text-style-card-title pr-10 !text-[24px]">
+              {legalDoc === 'terms' ? 'Terms & Conditions' : 'Privacy Policy'}
+            </h3>
+
+            {legalDoc === 'terms' ? (
+              <div className="text-style-body mt-4 space-y-3 !text-[14px] !leading-[23px]">
+                <p>
+                  Vehicle listings, specifications, pricing, and availability displayed on this website are subject to
+                  change without prior notice and do not constitute a binding offer until confirmed in person at Techno
+                  Cars, Andheri West, Mumbai.
+                </p>
+                <p>
+                  Indicative EMI figures, financing options, and insurance or warranty assistance are provided for
+                  guidance only and remain subject to approval and terms of Saraswat Bank or respective partner
+                  institutions.
+                </p>
+                <p>
+                  All ownership transfers, valuations, and consignment agreements are governed by applicable Indian
+                  motor vehicle regulations and executed upon verification of original documents.
+                </p>
+              </div>
+            ) : (
+              <div className="text-style-body mt-4 space-y-3 !text-[14px] !leading-[23px]">
+                <p>
+                  When you submit an inquiry through Techno Cars, we collect only the contact and vehicle details you
+                  choose to share (such as your name, phone number, email address, and message) solely to respond to
+                  your request.
+                </p>
+                <p>
+                  We do not sell or rent your personal information to third parties. Details may be shared strictly with
+                  authorised financing or insurance partners only when you request assistance with those services.
+                </p>
+                <p>
+                  For questions or requests regarding your information, please contact us at{' '}
+                  <a href="mailto:tilak@technocars.in" className="text-[var(--color-gold-cream)] underline">
+                    tilak@technocars.in
+                  </a>
+                  .
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
