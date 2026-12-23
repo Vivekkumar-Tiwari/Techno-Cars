@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { FiCheckCircle, FiClock, FiExternalLink, FiMail, FiMapPin, FiPhoneCall, FiStar } from 'react-icons/fi';
+import { FiCheckCircle, FiExternalLink, FiStar } from 'react-icons/fi';
+import {
+  PiClockDuotone,
+  PiEnvelopeSimpleDuotone,
+  PiMapPinDuotone,
+  PiPhoneCallDuotone,
+} from 'react-icons/pi';
 import { ADDRESS, GOOGLE_PROFILE_URL, OPENING_HOURS, PHONE_PRIMARY } from '../data';
 
 const INQUIRY_TOPICS = [
@@ -8,6 +14,7 @@ const INQUIRY_TOPICS = [
   'Saraswat Bank Loan',
   'Test Drive',
   'PPF / Service',
+  'Other',
 ];
 
 function GoogleGIcon() {
@@ -66,8 +73,7 @@ export function ContactForm() {
         {/* Left Showroom & Google Review Panel */}
         <div className="flex flex-col justify-between gap-7 lg:col-span-5">
           <div>
-            <span className="text-style-eyebrow uppercase">Direct Showroom Desk</span>
-            <h3 className="text-style-card-title mt-2 !text-[26px] sm:!text-[32px]">
+            <h3 className="text-style-card-title !text-[26px] sm:!text-[32px]">
               Connect With <span className="text-style-gold-accent">Tilak Lakhani</span>
             </h3>
             <p className="text-style-body mt-3 !text-[15px] !leading-[26px]">
@@ -75,7 +81,7 @@ export function ContactForm() {
               directly to Tilak Sir for personalised showroom assistance.
             </p>
 
-            {/* Clean Google Review Button with official Google G icon — stays single line on mobile */}
+            {/* Clean Google Review Button with official Google G icon - stays single line on mobile */}
             <div className="mt-5 flex items-center sm:mt-6">
               <a
                 href={GOOGLE_PROFILE_URL}
@@ -102,25 +108,25 @@ export function ContactForm() {
               rel="noreferrer"
               className="flex items-start gap-3 transition-colors hover:text-white"
             >
-              <FiMapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-gold-soft)]" />
+              <PiMapPinDuotone className="mt-0.5 h-4 w-4 shrink-0 text-[#E8BC91] drop-shadow-[0_2px_6px_rgba(199,134,97,0.3)]" />
               <span>{ADDRESS}</span>
             </a>
             <div className="flex items-center gap-3">
-              <FiClock className="h-4 w-4 shrink-0 text-[var(--color-gold-soft)]" />
+              <PiClockDuotone className="h-4 w-4 shrink-0 text-[#E8BC91] drop-shadow-[0_2px_6px_rgba(199,134,97,0.3)]" />
               <span>{OPENING_HOURS}</span>
             </div>
             <a
               href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
               className="flex items-center gap-3 transition-colors hover:text-white"
             >
-              <FiPhoneCall className="h-4 w-4 shrink-0 text-[var(--color-gold-soft)]" />
+              <PiPhoneCallDuotone className="h-4 w-4 shrink-0 text-[#E8BC91] drop-shadow-[0_2px_6px_rgba(199,134,97,0.3)]" />
               <span>{PHONE_PRIMARY}</span>
             </a>
             <a
               href="mailto:tilak@technocars.in"
               className="flex items-center gap-3 transition-colors hover:text-white"
             >
-              <FiMail className="h-4 w-4 shrink-0 text-[var(--color-gold-soft)]" />
+              <PiEnvelopeSimpleDuotone className="h-4 w-4 shrink-0 text-[#E8BC91] drop-shadow-[0_2px_6px_rgba(199,134,97,0.3)]" />
               <span>tilak@technocars.in</span>
             </a>
           </div>
@@ -141,17 +147,17 @@ export function ContactForm() {
                 noted. Tilak Lakhani’s team will reach out shortly on{' '}
                 <strong className="text-white">{phone || 'your phone'}</strong>.
               </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <div className="mt-6 grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3">
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="btn-gold-outline text-style-button-outline inline-flex h-11 items-center justify-center !rounded-[4px] px-6"
+                  className="btn-gold-outline text-style-button-outline inline-flex h-11 items-center justify-center whitespace-nowrap !rounded-[4px] px-3 !text-[11.5px] sm:px-6 sm:!text-[13px]"
                 >
-                  Send Another Inquiry
+                  Send Another
                 </button>
                 <a
                   href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                  className="btn-gold-filled text-style-button-filled inline-flex h-11 items-center justify-center !rounded-[4px] px-6 uppercase tracking-[0.08em]"
+                  className="btn-gold-filled text-style-button-filled inline-flex h-11 items-center justify-center whitespace-nowrap !rounded-[4px] px-3 !text-[11.5px] uppercase tracking-[0.06em] sm:px-6 sm:!text-[13px] sm:tracking-[0.08em]"
                 >
                   Call Directly
                 </a>
@@ -258,16 +264,16 @@ export function ContactForm() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <button
                   type="submit"
-                  className="btn-gold-filled text-style-button-filled inline-flex h-12 items-center justify-center !rounded-[4px] px-8 uppercase tracking-[0.08em]"
+                  className="btn-gold-filled text-style-button-filled inline-flex h-11 items-center justify-center whitespace-nowrap !rounded-[4px] px-3 !text-[11.5px] uppercase tracking-[0.06em] sm:h-12 sm:px-8 sm:!text-[13px] sm:tracking-[0.08em]"
                 >
                   Send Message
                 </button>
                 <a
                   href={`tel:${PHONE_PRIMARY.replace(/\s+/g, '')}`}
-                  className="btn-gold-outline text-style-button-outline inline-flex h-12 items-center justify-center !rounded-[4px] px-6 uppercase tracking-[0.08em]"
+                  className="btn-gold-outline text-style-button-outline inline-flex h-11 items-center justify-center whitespace-nowrap !rounded-[4px] px-3 !text-[11.5px] uppercase tracking-[0.06em] sm:h-12 sm:px-6 sm:!text-[13px] sm:tracking-[0.08em]"
                 >
                   Call Directly
                 </a>

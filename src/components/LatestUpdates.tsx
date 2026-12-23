@@ -78,7 +78,7 @@ function PublisherLogoBadge({ publisher }: { publisher: PublisherKey }) {
 }
 
 export function LatestUpdates() {
-  const [activeTab, setActiveTab] = useState<UpdateTab>('news');
+  const [activeTab, setActiveTab] = useState<UpdateTab>('videos');
   const [activeModalItem, setActiveModalItem] = useState<CarUpdate | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
 

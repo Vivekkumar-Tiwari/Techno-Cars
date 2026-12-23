@@ -111,7 +111,7 @@ function buildInspectionDetails(
   ];
 }
 
-// Current showroom inventory — placeholder studio photos in public/assets/cars/ ready to swap with real showroom shots.
+// Current showroom inventory - placeholder studio photos in public/assets/cars/ ready to swap with real showroom shots.
 export const CARS: Car[] = [
   {
     id: 'mercedes-c-class-2019-blue',
@@ -444,7 +444,7 @@ export const BRANDS: Brand[] = BRAND_NAMES.map((name) => {
 });
 
 export const ABOUT_PARAGRAPHS = [
-  'For over 15 years, Techno Cars has helped Mumbai drivers discover, buy, and own carefully selected pre-owned luxury automobiles with complete confidence — backed by verified ownership history and personalised guidance.',
+  'For over 15 years, Techno Cars has helped Mumbai drivers discover, buy, and own carefully selected pre-owned luxury automobiles with complete confidence - backed by verified ownership history and personalised guidance.',
   'Founded by Tilak Lakhani, we bring vehicle trading, financing, exchange, insurance, and after-sales ownership support together under one roof.',
 ];
 export const ABOUT_CLOSING = 'Because finding the right car is only the beginning.';
@@ -531,14 +531,14 @@ export const BEYOND_ITEMS: { title: string; text: string; icon: 'insurance' | 'w
 ];
 
 export const FOUNDER_PARAGRAPHS = [
-  'For Tilak Lakhani, automobiles have always been more than machines. A lifelong passion for cars became the foundation of Techno Cars — built on personal attention, honest product knowledge, and lasting customer relationships.',
+  'For Tilak Lakhani, automobiles have always been more than machines. A lifelong passion for cars became the foundation of Techno Cars - built on personal attention, honest product knowledge, and lasting customer relationships.',
   'His philosophy remains simple: a dealership should do more than close a deal. It should deliver an experience customers feel confident returning to.',
 ];
 
 export const FAQS: { q: string; a: string }[] = [
   {
     q: 'What kind of vehicles does Techno Cars deal in?',
-    a: 'We specialise in carefully selected, low-mileage pre-owned luxury and premium automobiles — from Mercedes-Benz and Mini Cooper to Land Cruiser SUVs. We also assist customers with new car purchases.',
+    a: 'We specialise in carefully selected, low-mileage pre-owned luxury and premium automobiles - from Mercedes-Benz and Mini Cooper to Land Cruiser SUVs. We also assist customers with new car purchases.',
   },
   {
     q: "What makes Techno Cars' pre-owned vehicles different?",
@@ -606,7 +606,7 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [
     rating: 5,
     date: '1 month ago',
     carBought: 'Luxury Sedan',
-    text: 'One of the most trustworthy pre-owned luxury car dealers in Andheri West. No pushy sales talk—they arranged my Saraswat Bank car loan quickly and delivered the car spotless.',
+    text: 'One of the most trustworthy pre-owned luxury car dealers in Andheri West. No pushy sales talk - they arranged my Saraswat Bank car loan quickly and delivered the car spotless.',
   },
   {
     id: 'rev-3',
@@ -709,8 +709,8 @@ export interface CarUpdate {
 }
 
 export const UPDATE_TABS: { key: UpdateTab; label: string }[] = [
-  { key: 'news', label: 'Car News' },
-  { key: 'videos', label: 'Videos' },
+  { key: 'videos', label: 'Socials' },
+  { key: 'news', label: 'News' },
 ];
 
 export const CAR_UPDATES: CarUpdate[] = [
@@ -785,7 +785,7 @@ export const CAR_UPDATES: CarUpdate[] = [
     title: 'Techno Cars Reel 01 · Showroom Luxury Spotlight',
     author: 'Techno Cars Reels',
     date: 'Reel #1',
-    summary: 'Inside Techno Cars Mumbai — curated luxury automobiles, personalised guidance, and showroom delivery standards.',
+    summary: 'Inside Techno Cars Mumbai - curated luxury automobiles, personalised guidance, and showroom delivery standards.',
     image: '/assets/service-studio-wheel.jpg',
     videoUrl: '/assets/reel/reel-1.mp4',
   },
@@ -815,7 +815,7 @@ export const CAR_UPDATES: CarUpdate[] = [
     title: 'Techno Cars Reel 04 · Behind the Wheel in Mumbai',
     author: 'Techno Cars Reels',
     date: 'Reel #4',
-    summary: 'Highlights from our Andheri West collection — low-mileage luxury sedans and SUVs ready for test drives.',
+    summary: 'Highlights from our Andheri West collection - low-mileage luxury sedans and SUVs ready for test drives.',
     image: '/assets/techno-cars-showroom.jpg',
     videoUrl: '/assets/reel/reel-4.mp4',
   },

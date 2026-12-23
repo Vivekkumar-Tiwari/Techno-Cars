@@ -101,7 +101,7 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
         onClick={(e) => e.stopPropagation()}
         className="surface-card relative max-h-[calc(100dvh-20px)] w-full max-w-[960px] overflow-x-hidden overflow-y-auto rounded-[10px] border border-[#323232] bg-[#141414] p-3.5 shadow-2xl sm:max-h-[calc(100dvh-28px)] sm:rounded-[12px] sm:p-6"
       >
-        {/* Top Summary Header — clean flex row (no float/overflow bugs) */}
+        {/* Top Summary Header - clean flex row (no float/overflow bugs) */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <span className="text-style-eyebrow block !text-[10px] !leading-[15px] !tracking-[0.12em] uppercase sm:!text-[11px]">
@@ -331,25 +331,6 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
                     <span className="text-right text-[12.5px] font-medium tabular-nums text-[#D9D9D9]">
                       {metric.score}%
                     </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {car.inspectionDetails.map((section) => (
-                  <div key={section.category} className="rounded-[8px] border border-[#2A2A2A] bg-[#121212] p-3.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-[13.5px] font-semibold text-white">{section.category}</h4>
-                      <span className="text-[11.5px] font-semibold text-emerald-400">{section.score}%</span>
-                    </div>
-                    <ul className="mt-2.5 space-y-1.5 text-[12px]">
-                      {section.checkpoints.map((cp) => (
-                        <li key={cp.item} className="flex items-start justify-between gap-2 text-[var(--color-grey-light)]">
-                          <span>{cp.item}</span>
-                          <span className="shrink-0 font-medium text-emerald-400">{cp.status}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 ))}
               </div>
