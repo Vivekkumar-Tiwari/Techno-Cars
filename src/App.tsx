@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
+import { FiMenu, FiX } from 'react-icons/fi';
 import { PiQuotesDuotone } from 'react-icons/pi';
 import { BrandsSection } from './components/BrandsSection';
 import { CarDetailModal } from './components/CarDetailModal';
@@ -12,6 +12,7 @@ import { LazyImage } from './components/LazyImage';
 import { ReviewsStrip } from './components/ReviewsStrip';
 import { FinancingSection, SellAndConsignSection } from './components/SellAndFinancingSection';
 import { FacebookLineIcon, InstagramLineIcon, ServiceIcon } from './components/ServiceIcons';
+import { ServicesSection } from './components/ServicesSection';
 import { TrustShowcase } from './components/TrustShowcase';
 import { UiIcon, type UiIconName } from './components/UiIcons';
 import {
@@ -23,7 +24,6 @@ import {
   OPENING_HOURS,
   PHONE_PRIMARY,
   PHONE_SECONDARY,
-  SERVICES,
   type Car,
 } from './data';
 
@@ -36,28 +36,12 @@ const CONTACT_ITEMS: { label: string; value: string; href: string; icon: UiIconN
   { label: 'Email', value: 'tilak@technocars.in', href: 'mailto:tilak@technocars.in', icon: 'mail' },
 ];
 
-const SITEMAP_LINKS: { label: string; href: string }[] = [
-  { label: 'Home', href: '#top' },
-  { label: 'Inventory', href: '#cars' },
-  { label: 'Services', href: '#services' },
-  { label: 'Sell / Consign', href: '#sell-car' },
-  { label: 'Financing', href: '#financing' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Beyond the Purchase', href: '#beyond' },
-  { label: 'Reviews', href: '#reviews' },
-  { label: 'The Founder', href: '#founder' },
-  { label: 'Updates', href: '#updates' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact Us', href: '#contact' },
-];
-
 type LegalDoc = 'terms' | 'privacy' | null;
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
   const [selectedCar, setSelectedCar] = useState<Car | null>(null);
-  const [sitemapOpen, setSitemapOpen] = useState(false);
   const [legalDoc, setLegalDoc] = useState<LegalDoc>(null);
 
   const handleSelectCar = (car: Car) => {
@@ -269,71 +253,8 @@ export default function App() {
             {/* ================= BRANDS ================= */}
             <BrandsSection />
 
-            {/* ================= SERVICES (Minimal editorial layout, no stock photos) ================= */}
-            <section
-              id="services"
-              data-name="Services"
-              className={`surface-dark-services border-t border-[#262626] ${SECTION_PAD}`}
-            >
-              <div className={WRAP}>
-                <div className="mx-auto max-w-[700px] text-center">
-                  <h2 className="text-style-section-heading">Explore our services</h2>
-                  <p className="text-style-body mt-3 !text-[15px]">
-                    Every part of buying, financing, protecting, and owning your car handled with care.
-                  </p>
-                </div>
-
-                <div className="mt-8 overflow-hidden rounded-[16px] border border-[#2A2A2A] bg-[#141414] sm:mt-10 sm:rounded-[20px] lg:mt-14">
-                  <div className="grid divide-y divide-[#262626] md:grid-cols-2 lg:grid-cols-6">
-                    {SERVICES.map((s, i) => (
-                      <article
-                        key={s.title}
-                        data-name={`Service Card ${i + 1}`}
-                        className={`group relative flex flex-col justify-between p-4 transition-colors duration-300 hover:bg-[#191919] sm:p-6 lg:p-8 ${
-                          i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'
-                        } ${i === 4 ? 'md:col-span-2' : ''} ${
-                          i === 1 ? 'md:border-l md:border-[#262626]' : ''
-                        } ${i === 2 ? 'lg:border-l lg:border-[#262626]' : ''} ${
-                          i === 3 ? 'md:border-l-0 lg:border-l-0' : ''
-                        } ${i === 4 ? 'lg:border-l lg:border-[#262626]' : ''}`}
-                      >
-                        <div className="gold-rule absolute top-0 left-0 h-[2px] w-full opacity-0 transition-opacity duration-300 group-hover:opacity-90" />
-
-                        <div>
-                          <div className="flex items-start justify-between gap-3">
-                            <span className="inline-flex shrink-0 origin-left scale-90 items-center justify-center transition-transform duration-300 group-hover:-translate-y-0.5 sm:scale-100 sm:group-hover:scale-105">
-                              <ServiceIcon name={s.icon} size={52} />
-                            </span>
-                            <span
-                              className="text-[22px] leading-none font-normal tracking-[0.04em] text-[#2F2A26] transition-colors duration-300 group-hover:text-[var(--color-gold-deep)] sm:text-[32px]"
-                              style={{ fontFamily: 'var(--font-heading)' }}
-                            >
-                              {String(i + 1).padStart(2, '0')}
-                            </span>
-                          </div>
-
-                          <h3 className="text-style-card-title mt-3 !text-[16px] !leading-[22px] tracking-[0.05em] text-[var(--color-gold-cream)] sm:mt-6 sm:!text-[18px] sm:!leading-[26px]">
-                            {s.title}
-                          </h3>
-                          <p className="text-style-body mt-1.5 !text-[13px] !leading-[20px] sm:mt-2.5 sm:!text-[14.5px] sm:!leading-[23px]">{s.line}</p>
-
-                          <div className="my-3 h-[1px] w-10 bg-[var(--color-gold-deep)]/60 transition-all duration-300 group-hover:w-20 sm:my-5 sm:w-12" />
-
-                          <ul className="flex flex-col gap-1.5 sm:gap-2.5">
-                            {s.points.map((pt) => (
-                              <li key={pt} className="text-style-bullet flex items-start gap-2 !text-[12.5px] !leading-[18px] sm:gap-2.5 sm:!text-[13.5px] sm:!leading-[21px]">
-                                <span className="gold-rule mt-[7px] h-[4.5px] w-[4.5px] shrink-0 rounded-full sm:mt-[8px] sm:h-[5px] sm:w-[5px]" />
-                                <span>{pt}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </section>
+            {/* ================= SERVICES (Expandable horizontal accordion layout) ================= */}
+            <ServicesSection />
 
             {/* ================= SELL & CONSIGN (Consignment + 3-step selling combined) ================= */}
             <SellAndConsignSection />
@@ -543,18 +464,6 @@ export default function App() {
                   >
                     Privacy Policy
                   </button>
-                  <button
-                    type="button"
-                    aria-expanded={sitemapOpen}
-                    onClick={() => setSitemapOpen((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--color-gold-cream)]"
-                  >
-                    <span>Sitemap</span>
-                    <FiChevronDown
-                      aria-hidden="true"
-                      className={`h-4 w-4 transition-transform duration-200 ${sitemapOpen ? 'rotate-180' : ''}`}
-                    />
-                  </button>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13.5px] text-[var(--color-grey-light)]">
@@ -573,28 +482,6 @@ export default function App() {
                   </span>
                 </div>
               </div>
-
-              {sitemapOpen && (
-                <nav
-                  aria-label="Footer sitemap"
-                  data-name="Footer / Sitemap"
-                  className="mt-6 rounded-[12px] border border-[#262626] bg-[#111111]/85 p-5 sm:p-6"
-                >
-                  <ul className="grid grid-cols-2 gap-x-6 gap-y-3 text-[13px] text-[var(--color-grey-light)] sm:grid-cols-3 lg:grid-cols-6">
-                    {SITEMAP_LINKS.map((link) => (
-                      <li key={link.href}>
-                        <a
-                          href={link.href}
-                          onClick={() => setSitemapOpen(false)}
-                          className="transition-colors hover:text-[var(--color-gold-cream)]"
-                        >
-                          {link.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              )}
             </div>
 
             <div data-name="Footer / Wordmark" className="mt-12 overflow-hidden text-center lg:mt-14">

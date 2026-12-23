@@ -198,21 +198,13 @@ export function CarDetailModal({ car, onClose, onContact }: CarDetailModalProps)
             </div>
 
             <div className="space-y-2">
-              <div className="grid grid-cols-2 gap-2 md:flex md:flex-col md:gap-2.5">
-                <button
-                  type="button"
-                  onClick={onContact}
-                  className="btn-gold-filled text-style-button-filled inline-flex h-10 w-full items-center justify-center whitespace-nowrap !rounded-[4px] px-2 !text-[11.5px] uppercase tracking-[0.06em] sm:px-4 sm:!text-[12.5px] sm:tracking-[0.08em]"
-                >
-                  Contact Us
-                </button>
-                <a
-                  href={`mailto:tilak@technocars.in?subject=${encodeURIComponent(`Inquiry: ${car.name}`)}`}
-                  className="btn-gold-outline text-style-button-outline inline-flex h-10 w-full items-center justify-center whitespace-nowrap !rounded-[4px] px-2 !text-[11.5px] sm:px-4 sm:!text-[12.5px]"
-                >
-                  Test Drive
-                </a>
-              </div>
+              <button
+                type="button"
+                onClick={onContact}
+                className="btn-gold-filled text-style-button-filled inline-flex h-10 w-full items-center justify-center whitespace-nowrap !rounded-[4px] px-4 !text-[11.5px] uppercase tracking-[0.06em] sm:!text-[12.5px] sm:tracking-[0.08em]"
+              >
+                Contact Us
+              </button>
               <p className="text-center text-[11px] text-[var(--color-grey-mid)] sm:text-[11.5px]">
                 Direct desk: {PHONE_PRIMARY}
               </p>

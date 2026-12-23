@@ -38,51 +38,49 @@ export function SellAndConsignSection() {
               />
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:col-span-7">
-              <article className="hover-glow surface-tile flex flex-col justify-between rounded-[12px] border-l-2 border-l-[var(--color-gold-deep)] p-4 sm:p-6">
+            <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:col-span-7">
+              <article className="hover-glow surface-tile flex flex-col justify-between rounded-[10px] border-l-2 border-l-[var(--color-gold-deep)] p-3.5 sm:rounded-[12px] sm:p-6">
                 <div>
-                  <div className="mb-2.5 inline-flex items-center justify-center sm:mb-4">
-                    <span className="relative inline-flex origin-left scale-85 items-center justify-center sm:scale-100">
+                  <div className="flex items-center gap-2.5 sm:block">
+                    <span className="relative inline-flex shrink-0 items-center justify-center sm:mb-4">
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(252,231,204,0.22)_0%,rgba(199,134,97,0.08)_52%,rgba(0,0,0,0)_76%)] blur-md"
                       />
                       <PiHandshakeDuotone
-                        size={44}
                         aria-hidden="true"
-                        className="relative text-[#E8BC91] drop-shadow-[0_1px_0_rgba(252,231,204,0.32)] drop-shadow-[0_8px_12px_rgba(0,0,0,0.75)] drop-shadow-[0_2px_8px_rgba(199,134,97,0.38)]"
+                        className="relative h-8 w-8 text-[#E8BC91] drop-shadow-[0_1px_0_rgba(252,231,204,0.32)] drop-shadow-[0_8px_12px_rgba(0,0,0,0.75)] drop-shadow-[0_2px_8px_rgba(199,134,97,0.38)] sm:h-11 sm:w-11"
                       />
                     </span>
+                    <h3 className="text-style-card-title !text-[15.5px] !leading-[20px] text-[var(--color-gold-cream)] sm:!text-[19px] sm:!leading-[26px]">
+                      Expert Car Consignment In Mumbai
+                    </h3>
                   </div>
-                  <h3 className="text-style-card-title !text-[16.5px] !leading-[22px] text-[var(--color-gold-cream)] sm:!text-[19px] sm:!leading-[26px]">
-                    Expert Car Consignment In Mumbai
-                  </h3>
-                  <p className="text-style-body mt-1.5 !text-[13px] !leading-[20px] sm:mt-2.5 sm:!text-[14px] sm:!leading-[22px]">
+                  <p className="text-style-body mt-2 !text-[12.5px] !leading-[19px] sm:mt-2.5 sm:!text-[14px] sm:!leading-[22px]">
                     Professional valuation, CarWale &amp; buyer-network marketing, negotiations, and complete RTO
                     ownership transfer paperwork handled seamlessly.
                   </p>
                 </div>
               </article>
 
-              <article className="hover-glow surface-tile flex flex-col justify-between rounded-[12px] border-l-2 border-l-[var(--color-gold-deep)] p-4 sm:p-6">
+              <article className="hover-glow surface-tile flex flex-col justify-between rounded-[10px] border-l-2 border-l-[var(--color-gold-deep)] p-3.5 sm:rounded-[12px] sm:p-6">
                 <div>
-                  <div className="mb-2.5 inline-flex items-center justify-center sm:mb-4">
-                    <span className="relative inline-flex origin-left scale-85 items-center justify-center sm:scale-100">
+                  <div className="flex items-center gap-2.5 sm:block">
+                    <span className="relative inline-flex shrink-0 items-center justify-center sm:mb-4">
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(252,231,204,0.22)_0%,rgba(199,134,97,0.08)_52%,rgba(0,0,0,0)_76%)] blur-md"
                       />
                       <PiTrendUpDuotone
-                        size={44}
                         aria-hidden="true"
-                        className="relative text-[#E8BC91] drop-shadow-[0_1px_0_rgba(252,231,204,0.32)] drop-shadow-[0_8px_12px_rgba(0,0,0,0.75)] drop-shadow-[0_2px_8px_rgba(199,134,97,0.38)]"
+                        className="relative h-8 w-8 text-[#E8BC91] drop-shadow-[0_1px_0_rgba(252,231,204,0.32)] drop-shadow-[0_8px_12px_rgba(0,0,0,0.75)] drop-shadow-[0_2px_8px_rgba(199,134,97,0.38)] sm:h-11 sm:w-11"
                       />
                     </span>
+                    <h3 className="text-style-card-title !text-[15.5px] !leading-[20px] text-[var(--color-gold-cream)] sm:!text-[19px] sm:!leading-[26px]">
+                      Sell Your Car For Maximum Value
+                    </h3>
                   </div>
-                  <h3 className="text-style-card-title !text-[16.5px] !leading-[22px] text-[var(--color-gold-cream)] sm:!text-[19px] sm:!leading-[26px]">
-                    Sell Your Car For Maximum Value
-                  </h3>
-                  <p className="text-style-body mt-1.5 !text-[13px] !leading-[20px] sm:mt-2.5 sm:!text-[14px] sm:!leading-[22px]">
+                  <p className="text-style-body mt-2 !text-[12.5px] !leading-[19px] sm:mt-2.5 sm:!text-[14px] sm:!leading-[22px]">
                     Prime physical display at our Andheri West showroom paired with secure transaction handling - zero
                     upfront hassle until final delivery.
                   </p>
