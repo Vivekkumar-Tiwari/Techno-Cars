@@ -476,10 +476,15 @@ export default function App() {
                     <InstagramLineIcon />
                     <span>Instagram</span>
                   </a>
-                  <span className="inline-flex items-center gap-2 text-[var(--color-grey-light)]">
+                  <a
+                    href="https://www.facebook.com/www.technocars.in"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 transition-colors hover:text-[var(--color-gold-cream)]"
+                  >
                     <FacebookLineIcon />
                     <span>Facebook</span>
-                  </span>
+                  </a>
                 </div>
               </div>
             </div>
